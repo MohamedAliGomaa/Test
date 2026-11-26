@@ -2,7 +2,7 @@
 :host {
   display: block;
   min-height: 100vh;
-  color: #243b32;
+  color: #252730;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -11,19 +11,19 @@
 }
 
 .profile-layout {
-  --primary: #26845b;
-  --primary-dark: #176b46;
-  --primary-light: #e8f5ed;
-  --text: #243b32;
-  --muted: #84928a;
-  --border: #e9efeb;
+  --primary: #353e64;
+  --primary-dark: #262e4f;
+  --primary-light: #ebedf2;
+  --text: #252730;
+  --muted: #87898f;
+  --border: #eaebee;
 
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 100vh;
   padding: 30px 36px 26px;
-  background: #f7faf8;
+  background: #f8f8f9;
   color: var(--text);
 }
 
@@ -36,7 +36,7 @@
   min-height: 100vh;
   margin: 0;
   padding: 0 0 20px;
-  background: #f7faf8;
+  background: #f8f8f9;
 }
 
 /* Header */
@@ -54,7 +54,7 @@
 }
 
 .page-label {
-  color: #16845b;
+  color: #2a3361;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.6px;
@@ -62,7 +62,7 @@
 
 .page-header h1 {
   margin: 10px 0 8px;
-  color: #203e32;
+  color: #232632;
   font-size: 32px;
   font-weight: 800;
 }
@@ -73,7 +73,7 @@
 
 .page-header p {
   margin: 0;
-  color: #82948a;
+  color: #868990;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -104,32 +104,32 @@
 }
 
 .edit-button {
-  background: #16845b;
-  color: #fff;
-  box-shadow: 0 4px 10px rgb(22 132 91 / 12%);
+  background: #2a3361;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgb(42 51 97 / 12%);
 }
 
 .edit-button:hover,
 .save-button:hover {
-  background: #116b49;
+  background: #22294e;
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgb(22 132 91 / 15%);
+  box-shadow: 0 5px 12px rgb(42 51 97 / 15%);
 }
 
 .save-button {
-  background: #16845b;
-  color: #fff;
+  background: #2a3361;
+  color: #ffffff;
 }
 
 .cancel-button {
-  background: #fff;
-  border-color: #dce7df;
-  color: #52685c;
+  background: #ffffff;
+  border-color: #dee0e5;
+  color: #4e5159;
 }
 
 .cancel-button:hover {
-  background: #f1f6f2;
-  border-color: #b9cfc0;
+  background: #f2f3f5;
+  border-color: #bec2ca;
 }
 
 /* Status Message */
@@ -144,15 +144,15 @@
 }
 
 .success-message {
-  color: #137448;
-  background: #eaf8ef;
-  border-color: #ccebd7;
+  color: #252f55;
+  background: #edeff5;
+  border-color: #d3d8e4;
 }
 
 .error-message {
-  color: #b42318;
-  background: #fff0ee;
-  border-color: #ffd4cf;
+  color: #942c24;
+  background: #fdf1f0;
+  border-color: #fad8d4;
 }
 
 /* Profile Summary */
@@ -163,10 +163,10 @@
   gap: 22px;
   padding: 27px;
   margin-bottom: 24px;
-  background: #fff;
-  border: 1px solid #e4eee7;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgb(30 70 50 / 3%);
+  box-shadow: 0 5px 20px rgb(35 40 55 / 3%);
 }
 
 .avatar-container {
@@ -184,10 +184,10 @@
   width: 94px;
   height: 94px;
   flex-shrink: 0;
-  border: 3px solid #e0f1e6;
+  border: 3px solid #e4e7ed;
   border-radius: 50%;
-  background: #e3f4e9;
-  color: #16845b;
+  background: #e7eaf0;
+  color: #2a3361;
   font-size: 32px;
   font-weight: 800;
   object-fit: cover;
@@ -219,10 +219,10 @@
   justify-content: center;
   align-items: center;
   padding: 9px 12px;
-  border: 1px solid #cce6d5;
+  border: 1px solid #d2d6e0;
   border-radius: 9px;
-  background: #eff9f2;
-  color: #16845b;
+  background: #f1f3f7;
+  color: #2a3361;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -230,14 +230,14 @@
 }
 
 .image-button:hover {
-  background: #dff2e5;
+  background: #e3e6ee;
 }
 
 .remove-image-button {
   padding: 5px 10px;
   border: none;
   background: transparent;
-  color: #c2413a;
+  color: #a24540;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -254,7 +254,7 @@
 .profile-info h2 {
   margin: 0 0 8px;
   overflow-wrap: anywhere;
-  color: #203e32;
+  color: #232632;
   font-size: 24px;
   font-weight: 800;
 }
@@ -262,7 +262,7 @@
 .profile-info p {
   margin: 0 0 13px;
   overflow-wrap: anywhere;
-  color: #82948a;
+  color: #868990;
   font-size: 14px;
 }
 
@@ -271,8 +271,8 @@
   align-items: center;
   padding: 7px 11px;
   border-radius: 8px;
-  background: #edf8f0;
-  color: #16845b;
+  background: #eff1f6;
+  color: #2a3361;
   font-size: 11px;
   font-weight: 700;
 }
@@ -282,10 +282,10 @@
 .info-card {
   padding: 26px;
   margin-bottom: 24px;
-  background: #fff;
-  border: 1px solid #e4eee7;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgb(30 70 50 / 3%);
+  box-shadow: 0 5px 20px rgb(35 40 55 / 3%);
 }
 
 .section-heading {
@@ -298,14 +298,14 @@
 
 .section-heading h2 {
   margin: 0 0 7px;
-  color: #203e32;
+  color: #232632;
   font-size: 19px;
   font-weight: 800;
 }
 
 .section-heading p {
   margin: 0;
-  color: #82948a;
+  color: #868990;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -318,7 +318,7 @@
   height: 45px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: #edf7f0;
+  background: #eff1f5;
   font-size: 21px;
 }
 
@@ -337,22 +337,22 @@
   min-width: 0;
   gap: 9px;
   padding: 16px;
-  border: 1px solid #e9f0eb;
+  border: 1px solid #ebecee;
   border-radius: 12px;
-  background: #fbfdfb;
+  background: #fbfcfd;
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
 }
 
 .info-item:focus-within {
-  border-color: #7dc49c;
-  background: #fff;
+  border-color: #8d97b4;
+  background: #ffffff;
 }
 
 .info-item label {
   display: block;
-  color: #82948a;
+  color: #868990;
   font-size: 12px;
   font-weight: 600;
 }
@@ -360,7 +360,7 @@
 .info-item strong {
   display: block;
   overflow-wrap: anywhere;
-  color: #294b3c;
+  color: #2c2f3d;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.6;
@@ -375,11 +375,11 @@
   min-width: 0;
   min-height: 43px;
   padding: 10px 12px;
-  border: 1px solid #dce8df;
+  border: 1px solid #dfe1e5;
   border-radius: 9px;
   outline: none;
-  background: #fff;
-  color: #294b3c;
+  background: #ffffff;
+  color: #2c2f3d;
   font-family: inherit;
   font-size: 13px;
   transition:
@@ -389,12 +389,12 @@
 
 .info-item input:focus,
 .info-item select:focus {
-  border-color: #16845b;
-  box-shadow: 0 0 0 3px rgb(22 132 91 / 9%);
+  border-color: #2a3361;
+  box-shadow: 0 0 0 3px rgb(42 51 97 / 9%);
 }
 
 .info-item input::placeholder {
-  color: #a0afa5;
+  color: #a3a6ac;
 }
 
 .info-item select {
@@ -410,14 +410,14 @@
   gap: 18px;
   padding: 20px 22px;
   margin: 8px 0 24px;
-  border: 1px solid #dcece1;
+  border: 1px solid #e0e2e8;
   border-radius: 14px;
-  background: #eff8f1;
+  background: #f1f3f6;
 }
 
 .editing-actions p {
   margin: 0;
-  color: #60776a;
+  color: #5b5e66;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -439,30 +439,30 @@
   gap: 20px;
   padding: 23px 25px;
   margin-top: 34px;
-  border: 1px solid #f3d5d2;
+  border: 1px solid #f0d8d5;
   border-radius: 15px;
-  background: #fffafa;
+  background: #fefbfb;
 }
 
 .logout-description h3 {
   margin: 0 0 7px;
-  color: #9e2929;
+  color: #842f2f;
   font-size: 15px;
   font-weight: 800;
 }
 
 .logout-description p {
   margin: 0;
-  color: #927a78;
+  color: #8f7c7b;
   font-size: 12px;
   line-height: 1.6;
 }
 
 .logout-button {
   flex-shrink: 0;
-  background: #d93636;
-  color: #fff;
-  box-shadow: 0 4px 10px rgb(217 54 54 / 12%);
+  background: #c94646;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgb(201 70 70 / 12%);
 }
 
 .logout-button span {
@@ -471,9 +471,9 @@
 }
 
 .logout-button:hover {
-  background: #b92323;
+  background: #992d2d;
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgb(217 54 54 / 18%);
+  box-shadow: 0 5px 12px rgb(201 70 70 / 18%);
 }
 
 /* Footer */
@@ -481,7 +481,7 @@
 .profile-footer {
   padding: 25px 0 12px;
   text-align: center;
-  color: #82948a;
+  color: #868990;
   font-size: 12px;
 }
 
@@ -588,35 +588,35 @@
 ========================================= */
 
 :host-context(html[data-theme='dark']) {
-  color: #e5eee8;
+  color: #e7e9ec;
 }
 
 :host-context(html[data-theme='dark']) .profile-layout {
-  --primary: #65c995;
-  --primary-dark: #8be0b0;
-  --primary-light: #263e32;
-  --text: #e5eee8;
-  --muted: #a0b1a6;
-  --border: #35443b;
+  --primary: #7b88b3;
+  --primary-dark: #9eaacd;
+  --primary-light: #272a33;
+  --text: #e7e9ec;
+  --muted: #a4a7ad;
+  --border: #33353a;
 
-  background: #151d18;
+  background: #151618;
   color: var(--text);
 }
 
 :host-context(html[data-theme='dark']) .profile-page {
-  background: #151d18;
-  color: #e5eee8;
+  background: #151618;
+  color: #e7e9ec;
 }
 
 :host-context(html[data-theme='dark']) .page-label {
-  color: #65c995;
+  color: #7b88b3;
 }
 
 :host-context(html[data-theme='dark']) .page-header h1,
 :host-context(html[data-theme='dark']) .profile-info h2,
 :host-context(html[data-theme='dark']) .section-heading h2,
 :host-context(html[data-theme='dark']) .info-item strong {
-  color: #e5eee8;
+  color: #e7e9ec;
 }
 
 :host-context(html[data-theme='dark']) .page-header p,
@@ -624,101 +624,101 @@
 :host-context(html[data-theme='dark']) .section-heading p,
 :host-context(html[data-theme='dark']) .info-item label,
 :host-context(html[data-theme='dark']) .profile-footer {
-  color: #a0b1a6;
+  color: #a4a7ad;
 }
 
 :host-context(html[data-theme='dark']) .profile-card,
 :host-context(html[data-theme='dark']) .info-card {
-  background: #202a23;
-  border-color: #35443b;
+  background: #1f2024;
+  border-color: #33353a;
   box-shadow: 0 5px 20px rgb(0 0 0 / 12%);
 }
 
 :host-context(html[data-theme='dark']) .profile-avatar {
-  background: #263e32;
-  border-color: #354e3d;
-  color: #8be0b0;
+  background: #272a33;
+  border-color: #353941;
+  color: #9eaacd;
 }
 
 :host-context(html[data-theme='dark']) .profile-badge {
-  background: #263e32;
-  color: #8be0b0;
+  background: #272a33;
+  color: #9eaacd;
 }
 
 :host-context(html[data-theme='dark']) .image-button {
-  background: #263e32;
-  border-color: #405b49;
-  color: #8be0b0;
+  background: #272a33;
+  border-color: #3f434c;
+  color: #9eaacd;
 }
 
 :host-context(html[data-theme='dark']) .image-button:hover {
-  background: #304b3a;
+  background: #31343e;
 }
 
 :host-context(html[data-theme='dark']) .info-item {
-  background: #1b241e;
-  border-color: #35443b;
+  background: #1a1b1f;
+  border-color: #33353a;
 }
 
 :host-context(html[data-theme='dark']) .info-item:focus-within {
-  background: #202a23;
-  border-color: #65c995;
+  background: #1f2024;
+  border-color: #7b88b3;
 }
 
 :host-context(html[data-theme='dark']) .info-item input,
 :host-context(html[data-theme='dark']) .info-item select {
-  background: #151d18;
-  border-color: #405044;
-  color: #e5eee8;
+  background: #151618;
+  border-color: #3d4045;
+  color: #e7e9ec;
 }
 
 :host-context(html[data-theme='dark']) .info-item input::placeholder {
-  color: #a0b1a6;
+  color: #a4a7ad;
 }
 
 :host-context(html[data-theme='dark']) .cancel-button {
-  background: #202a23;
-  border-color: #405044;
-  color: #d0ddd4;
+  background: #1f2024;
+  border-color: #3d4045;
+  color: #d3d5da;
 }
 
 :host-context(html[data-theme='dark']) .cancel-button:hover {
-  background: #26352b;
-  border-color: #526b59;
+  background: #25272d;
+  border-color: #4f535b;
 }
 
 :host-context(html[data-theme='dark']) .editing-actions {
-  background: #202f25;
-  border-color: #354e3d;
+  background: #202227;
+  border-color: #353941;
 }
 
 :host-context(html[data-theme='dark']) .editing-actions p {
-  color: #b0c4b7;
+  color: #b4b8c0;
 }
 
 :host-context(html[data-theme='dark']) .logout-section {
-  background: #2b2020;
-  border-color: #583737;
+  background: #261e1e;
+  border-color: #4c3434;
 }
 
 :host-context(html[data-theme='dark']) .logout-description h3 {
-  color: #ff9b91;
+  color: #f4a49c;
 }
 
 :host-context(html[data-theme='dark']) .logout-description p {
-  color: #d0a6a2;
+  color: #cbaaa7;
 }
 
 :host-context(html[data-theme='dark']) .success-message {
-  background: #20382a;
-  border-color: #315b40;
-  color: #a7e6ba;
+  background: #22252e;
+  border-color: #353b49;
+  color: #b5c0d8;
 }
 
 :host-context(html[data-theme='dark']) .error-message {
-  background: #3b2424;
-  border-color: #6b3733;
-  color: #ffb4ab;
+  background: #332222;
+  border-color: #5b3633;
+  color: #f7bbb3;
 }
 
 
@@ -763,12 +763,12 @@
 
 :host-context(html[data-theme='dark']) .profile-layout,
 :host-context(html[data-theme='dark']) .profile-page {
-  background: #151d18;
-  color: #e5eee8;
+  background: #151618;
+  color: #e7e9ec;
 }
 
 :host-context(html[data-theme='dark']) .page-header h1 {
-  color: #e5eee8;
+  color: #e7e9ec;
 }
 
 @media (max-width: 520px) {

@@ -9,7 +9,7 @@
   display: block;
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
-  color: #183b32;
+  color: #1d1f2e;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,8 +34,8 @@
   background-image:
     linear-gradient(
       135deg,
-      rgba(12, 53, 35, 0.25),
-      rgba(22, 83, 55, 0.12)
+      rgba(19, 23, 39, 0.25),
+      rgba(32, 38, 62, 0.12)
     ),
     url('/healthy-background.png');
 
@@ -62,8 +62,8 @@
   border-radius: 24px;
 
   box-shadow:
-    0 24px 70px rgba(13, 51, 34, 0.22),
-    0 4px 12px rgba(13, 51, 34, 0.06);
+    0 24px 70px rgba(19, 23, 38, 0.22),
+    0 4px 12px rgba(19, 23, 38, 0.06);
 
   animation: cardEntrance 0.5s ease-out;
 }
@@ -89,23 +89,23 @@
 
   background: linear-gradient(
     145deg,
-    #e4f5eb,
-    #d3eddd
+    #e8eaf1,
+    #d9dde7
   );
 
-  color: #195b3b;
+  color: #242b45;
 
   font-size: 35px;
   font-weight: 700;
 
   box-shadow:
-    0 5px 14px rgba(25, 91, 59, 0.08);
+    0 5px 14px rgba(36, 43, 69, 0.08);
 }
 
 .brand h1 {
   margin: 0;
 
-  color: #183b32;
+  color: #1d1f2e;
 
   font-size: 30px;
   font-weight: 800;
@@ -114,13 +114,13 @@
 }
 
 .brand h1 span {
-  color: #198754;
+  color: #2d3863;
 }
 
 .brand p {
   margin: 10px 0 0;
 
-  color: #5b6b62;
+  color: #55575d;
 
   font-size: 13px;
   line-height: 1.7;
@@ -135,7 +135,7 @@
 .auth-heading h2 {
   margin: 0 0 8px;
 
-  color: #183b32;
+  color: #1d1f2e;
 
   font-size: 26px;
   font-weight: 750;
@@ -146,7 +146,7 @@
 .auth-heading p {
   margin: 0;
 
-  color: #5b6b62;
+  color: #55575d;
 
   font-size: 14px;
   line-height: 1.7;
@@ -168,7 +168,7 @@
 
   margin-bottom: 9px;
 
-  color: #344d42;
+  color: #343640;
 
   font-size: 13px;
   font-weight: 700;
@@ -187,7 +187,7 @@
 .label-row a {
   margin-bottom: 9px;
 
-  color: #195b3b;
+  color: #242b45;
 
   font-size: 12px;
   font-weight: 700;
@@ -198,12 +198,12 @@
 }
 
 .label-row a:hover {
-  color: #198754;
+  color: #2d3863;
   text-decoration: underline;
 }
 
 .label-row a:focus-visible {
-  outline: 2px solid #198754;
+  outline: 2px solid #2d3863;
   outline-offset: 4px;
   border-radius: 3px;
 }
@@ -218,13 +218,13 @@
 
   padding: 0 15px;
 
-  border: 1px solid #cbdcd1;
+  border: 1px solid #cfd2d8;
   border-radius: 11px;
 
   outline: none;
 
   background: #ffffff;
-  color: #183b32;
+  color: #1d1f2e;
 
   font-family: inherit;
   font-size: 14px;
@@ -236,21 +236,21 @@
 }
 
 .form-group input::placeholder {
-  color: #7b8c82;
+  color: #7f8188;
   opacity: 1;
 }
 
 .form-group input:hover {
-  border-color: #9bbba7;
+  border-color: #a2a7b4;
 }
 
 .form-group input:focus {
-  border-color: #198754;
+  border-color: #2d3863;
 
   background: #ffffff;
 
   box-shadow:
-    0 0 0 3px rgba(25, 135, 84, 0.12);
+    0 0 0 3px rgba(45, 56, 99, 0.12);
 }
 
 /* ---------- Password Wrapper ---------- */
@@ -287,7 +287,7 @@
   border-radius: 9px;
 
   background: transparent;
-  color: #527461;
+  color: #515562;
 
   cursor: pointer;
 
@@ -297,12 +297,12 @@
 }
 
 .toggle-password:hover {
-  background: #e4f5eb;
-  color: #195b3b;
+  background: #e8eaf1;
+  color: #242b45;
 }
 
 .toggle-password:focus-visible {
-  outline: 2px solid #198754;
+  outline: 2px solid #2d3863;
   outline-offset: 2px;
 }
 
@@ -327,7 +327,7 @@
 
   gap: 9px;
 
-  color: #52675b;
+  color: #4e5158;
 
   font-size: 13px;
 
@@ -341,7 +341,7 @@
 
   margin: 0;
 
-  accent-color: #195b3b;
+  accent-color: #242b45;
 
   cursor: pointer;
 }
@@ -363,7 +363,7 @@
   border: 1px solid transparent;
   border-radius: 11px;
 
-  background: #195b3b;
+  background: #242b45;
   color: #ffffff;
 
   font-family: inherit;
@@ -371,7 +371,7 @@
   font-weight: 700;
 
   box-shadow:
-    0 5px 14px rgba(25, 91, 59, 0.18);
+    0 5px 14px rgba(36, 43, 69, 0.18);
 
   cursor: pointer;
 
@@ -382,23 +382,23 @@
 }
 
 .submit-btn:hover {
-  background: #12492f;
+  background: #1b2137;
 
   transform: translateY(-2px);
 
   box-shadow:
-    0 9px 20px rgba(25, 91, 59, 0.24);
+    0 9px 20px rgba(36, 43, 69, 0.24);
 }
 
 .submit-btn:active {
   transform: translateY(0);
 
   box-shadow:
-    0 3px 8px rgba(25, 91, 59, 0.16);
+    0 3px 8px rgba(36, 43, 69, 0.16);
 }
 
 .submit-btn:focus-visible {
-  outline: 3px solid rgba(25, 135, 84, 0.35);
+  outline: 3px solid rgba(45, 56, 99, 0.35);
   outline-offset: 3px;
 }
 
@@ -412,7 +412,7 @@
 
   margin: 24px 0;
 
-  color: #64776b;
+  color: #5e6167;
 
   font-size: 11px;
   font-weight: 700;
@@ -427,7 +427,7 @@
 
   height: 1px;
 
-  background: #dce8e0;
+  background: #dfe1e5;
 }
 
 /* ---------- Google Sign In ---------- */
@@ -444,11 +444,11 @@
 
   padding: 11px 15px;
 
-  border: 1px solid #cbdcd1;
+  border: 1px solid #cfd2d8;
   border-radius: 11px;
 
   background: #ffffff;
-  color: #344d42;
+  color: #343640;
 
   font-family: inherit;
   font-size: 14px;
@@ -463,16 +463,16 @@
 }
 
 .google-btn:hover {
-  background: #f4f9f5;
+  background: #f5f6f8;
 
-  border-color: #9bbba7;
+  border-color: #a2a7b4;
 
   box-shadow:
-    0 3px 10px rgba(25, 91, 59, 0.06);
+    0 3px 10px rgba(36, 43, 69, 0.06);
 }
 
 .google-btn:focus-visible {
-  outline: 2px solid #198754;
+  outline: 2px solid #2d3863;
   outline-offset: 3px;
 }
 
@@ -486,7 +486,7 @@
 .switch-text {
   margin: 25px 0 0;
 
-  color: #5b6b62;
+  color: #55575d;
 
   text-align: center;
 
@@ -495,7 +495,7 @@
 }
 
 .switch-text a {
-  color: #195b3b;
+  color: #242b45;
 
   font-weight: 700;
 
@@ -505,12 +505,12 @@
 }
 
 .switch-text a:hover {
-  color: #198754;
+  color: #2d3863;
   text-decoration: underline;
 }
 
 .switch-text a:focus-visible {
-  outline: 2px solid #198754;
+  outline: 2px solid #2d3863;
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -521,9 +521,9 @@
   margin-top: 26px;
   padding-top: 17px;
 
-  border-top: 1px solid #e5ece7;
+  border-top: 1px solid #e7e8ea;
 
-  color: #64776b;
+  color: #5e6167;
 
   text-align: center;
 

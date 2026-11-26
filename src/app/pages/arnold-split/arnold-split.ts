@@ -55,12 +55,12 @@ export class ArnoldSplit implements OnInit {
     'data:image/svg+xml;charset=UTF-8,' +
     encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="700" height="450" viewBox="0 0 700 450">
-        <rect width="700" height="450" fill="#eef5f0"/>
-        <g fill="none" stroke="#16845b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="700" height="450" fill="#f0f1f3"/>
+        <g fill="none" stroke="#2a3361" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
           <path d="M270 165h160M300 165v120m100-120v120M250 285h200"/>
           <path d="M235 150v30m230-30v30M285 285v28m130-28v28"/>
         </g>
-        <text x="350" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#365b49">Exercise image unavailable</text>
+        <text x="350" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#383c4a">Exercise image unavailable</text>
       </svg>
     `);
 

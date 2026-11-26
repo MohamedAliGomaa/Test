@@ -675,9 +675,9 @@ export class Dashboard implements OnInit {
       proteinEnd + this.carbsPercentage;
 
     return `conic-gradient(
-      #198568 0% ${proteinEnd}%,
-      #e9a44a ${proteinEnd}% ${carbsEnd}%,
-      #669ac1 ${carbsEnd}% 100%
+      #2c3362 0% ${proteinEnd}%,
+      #d9a25a ${proteinEnd}% ${carbsEnd}%,
+      #6f99b8 ${carbsEnd}% 100%
     )`;
   }
 }

@@ -2,7 +2,7 @@
 display: block;
 min-height: 100vh;
 font-family: Arial, Helvetica, sans-serif;
-color: #243b32;
+color: #252730;
 }
 
 * {
@@ -10,17 +10,17 @@ color: #243b32;
   }
 
 .workouts-container {
---primary: #26845b;
---primary-dark: #176b46;
---primary-light: #e8f5ed;
---text: #243b32;
---muted: #84928a;
---border: #e9efeb;
+--primary: #353e64;
+--primary-dark: #262e4f;
+--primary-light: #ebedf2;
+--text: #252730;
+--muted: #87898f;
+--border: #eaebee;
 
 display: block;
 width: 100%;
 min-height: 100vh;
-background: #f7faf8;
+background: #f8f8f9;
 color: var(--text);
 }
 
@@ -39,18 +39,18 @@ min-height: 285px;
 overflow: hidden;
 margin-bottom: 28px;
 border-radius: 22px;
-background-color: #243b32;
+background-color: #252730;
 background-image:
 linear-gradient(
 90deg,
-rgb(15 31 24 / 92%) 0%,
-rgb(15 31 24 / 76%) 48%,
-rgb(15 31 24 / 20%) 100%
+rgb(17 18 25 / 92%) 0%,
+rgb(17 18 25 / 76%) 48%,
+rgb(17 18 25 / 20%) 100%
 ),
 url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1600&q=85");
 background-position: center;
 background-size: cover;
-box-shadow: 0 12px 30px rgb(24 55 39 / 12%);
+box-shadow: 0 12px 30px rgb(28 31 43 / 12%);
 }
 
 .hero-overlay {
@@ -58,13 +58,13 @@ position: relative;
 z-index: 1;
 max-width: 620px;
 padding: 38px 42px;
-color: #fff;
+color: #ffffff;
 }
 
 .hero-label {
 display: inline-block;
 margin-bottom: 12px;
-color: #a7e5c2;
+color: #b5bed7;
 font-size: 11px;
 font-weight: 800;
 letter-spacing: 2px;
@@ -80,7 +80,7 @@ letter-spacing: -1.4px;
 .hero-overlay p {
 max-width: 480px;
 margin: 0 0 24px;
-color: #e1e9e3;
+color: #e3e4e7;
 font-size: 14px;
 line-height: 1.8;
 }
@@ -92,7 +92,7 @@ gap: 9px;
 padding: 11px 16px;
 border: 1px solid rgb(255 255 255 / 35%);
 border-radius: 10px;
-color: #fff;
+color: #ffffff;
 background: rgb(255 255 255 / 10%);
 font-size: 12px;
 font-weight: 700;
@@ -120,8 +120,8 @@ min-width: 0;
 padding: 20px;
 border: 1px solid var(--border);
 border-radius: 16px;
-background: #fff;
-box-shadow: 0 5px 18px rgb(30 75 49 / 4%);
+background: #ffffff;
+box-shadow: 0 5px 18px rgb(36 42 58 / 4%);
 }
 
 .summary-icon {
@@ -136,11 +136,11 @@ font-size: 23px;
 }
 
 .summary-card:nth-child(2) .summary-icon {
-background: #e9edff;
+background: #ebeefd;
 }
 
 .summary-card:nth-child(3) .summary-icon {
-background: #fff1df;
+background: #fcf1e2;
 }
 
 .summary-card h3 {
@@ -215,8 +215,8 @@ min-width: 0;
 overflow: hidden;
 border: 1px solid var(--border);
 border-radius: 16px;
-background: #fff;
-box-shadow: 0 5px 18px rgb(30 75 49 / 4%);
+background: #ffffff;
+box-shadow: 0 5px 18px rgb(36 42 58 / 4%);
 transition:
 transform 0.2s ease,
 border-color 0.2s ease,
@@ -225,13 +225,13 @@ box-shadow 0.2s ease;
 
 .day-card:hover {
 transform: translateY(-4px);
-border-color: #b6dec4;
-box-shadow: 0 12px 25px rgb(30 75 49 / 8%);
+border-color: #bfc5d5;
+box-shadow: 0 12px 25px rgb(36 42 58 / 8%);
 }
 
 .day-card.selected {
 border: 2px solid var(--primary);
-box-shadow: 0 8px 22px rgb(38 132 91 / 12%);
+box-shadow: 0 8px 22px rgb(53 62 100 / 12%);
 }
 
 .day-image {
@@ -239,14 +239,14 @@ display: block;
 width: 100%;
 height: 150px;
 object-fit: cover;
-background: #e8efea;
+background: #eaebed;
 }
 
 .day-image-placeholder {
 display: grid;
 place-items: center;
 color: var(--primary);
-background: linear-gradient(145deg, #e8f5ed, #d6ebde);
+background: linear-gradient(145deg, #ebedf2, #dbdee6);
 font-size: 48px;
 }
 
@@ -289,7 +289,7 @@ padding: 11px 13px;
 border: 0;
 border-radius: 9px;
 background: var(--primary);
-color: #fff;
+color: #ffffff;
 font-size: 12px;
 font-weight: 700;
 cursor: pointer;
@@ -302,7 +302,7 @@ background: var(--primary-dark);
 
 .day-button:focus-visible,
 .back-button:focus-visible {
-outline: 3px solid #9dd4b3;
+outline: 3px solid #a9b2c8;
 outline-offset: 3px;
 }
 
@@ -312,14 +312,14 @@ display: flex;
 min-height: 285px;
 flex-direction: column;
 justify-content: center;
-background: linear-gradient(145deg, #fff, #f1f8f3);
+background: linear-gradient(145deg, #ffffff, #f3f4f6);
 }
 
 .rest-day-art {
 display: grid;
 min-height: 150px;
 place-items: center;
-background: #e8f5ed;
+background: #ebedf2;
 font-size: 48px;
 }
 
@@ -332,7 +332,7 @@ display: inline-flex;
 align-items: center;
 padding: 8px 10px;
 border-radius: 8px;
-background: #e8f5ed;
+background: #ebedf2;
 color: var(--primary-dark);
 font-size: 10px;
 font-weight: 800;
@@ -346,8 +346,8 @@ margin-bottom: 35px;
 padding: 25px;
 border: 1px solid var(--border);
 border-radius: 18px;
-background: #fff;
-box-shadow: 0 5px 20px rgb(30 75 49 / 4%);
+background: #ffffff;
+box-shadow: 0 5px 20px rgb(36 42 58 / 4%);
 }
 
 .exercise-section-heading {
@@ -358,9 +358,9 @@ align-items: center;
 .workout-progress {
 margin-bottom: 23px;
 padding: 17px;
-border: 1px solid #e9efeb;
+border: 1px solid #eaebee;
 border-radius: 13px;
-background: #f9fcfa;
+background: #fafafb;
 }
 
 .progress-heading {
@@ -369,7 +369,7 @@ align-items: center;
 justify-content: space-between;
 gap: 12px;
 margin-bottom: 12px;
-color: #52645a;
+color: #4d5056;
 font-size: 12px;
 }
 
@@ -383,13 +383,13 @@ width: 100%;
 height: 8px;
 overflow: hidden;
 border-radius: 20px;
-background: #e6eee8;
+background: #e8e9ec;
 }
 
 .progress-fill {
 height: 100%;
 border-radius: inherit;
-background: linear-gradient(90deg, #26845b, #56bf83);
+background: linear-gradient(90deg, #353e64, #6e7ca7);
 transition: width 0.25s ease;
 }
 
@@ -407,22 +407,22 @@ align-items: center;
 gap: 20px;
 min-width: 0;
 padding: 14px;
-border: 1px solid #e9efeb;
+border: 1px solid #eaebee;
 border-radius: 15px;
-background: #fff;
+background: #ffffff;
 transition:
 background 0.2s ease,
 border-color 0.2s ease;
 }
 
 .exercise-card:hover {
-border-color: #c6e5d1;
-background: #fcfefc;
+border-color: #cdd2de;
+background: #fcfdfe;
 }
 
 .exercise-card.completed {
-border-color: #a9d9bb;
-background: #f4fbf6;
+border-color: #b4bbce;
+background: #f6f7f9;
 }
 
 .exercise-image {
@@ -431,7 +431,7 @@ width: 145px;
 height: 108px;
 overflow: hidden;
 border-radius: 11px;
-background: #e9efeb;
+background: #eaebee;
 object-fit: cover;
 }
 
@@ -500,7 +500,7 @@ letter-spacing: 1px;
 display: inline-flex;
 align-items: center;
 gap: 7px;
-color: #65756b;
+color: #5e6066;
 font-size: 12px;
 font-weight: 700;
 cursor: pointer;
@@ -545,21 +545,21 @@ line-height: 1.8;
 .page-footer {
 padding: 22px 0 5px;
 border-top: 1px solid var(--border);
-color: #91a096;
+color: #94979d;
 font-size: 11px;
 text-align: center;
 }
 
 /* Dark theme */
 :host-context(html[data-theme='dark']) .workouts-container {
---primary: #39845a;
---primary-dark: #8be0b0;
---primary-light: #263e32;
---text: #e5eee8;
---muted: #a0b1a6;
---border: #35443b;
+--primary: #424c68;
+--primary-dark: #9eaacd;
+--primary-light: #272a33;
+--text: #e7e9ec;
+--muted: #a4a7ad;
+--border: #33353a;
 
-background: #151d18;
+background: #151618;
 color: var(--text);
 }
 
@@ -567,23 +567,23 @@ color: var(--text);
 :host-context(html[data-theme='dark']) .day-card,
 :host-context(html[data-theme='dark']) .selected-workout,
 :host-context(html[data-theme='dark']) .exercise-card {
-background-color: #202a23;
+background-color: #1f2024;
 border-color: var(--border);
 color: var(--text);
 }
 
 :host-context(html[data-theme='dark']) .workout-progress {
-background: #18231c;
+background: #18191d;
 border-color: var(--border);
 }
 
 :host-context(html[data-theme='dark']) .day-image-placeholder,
 :host-context(html[data-theme='dark']) .rest-day-art {
-background: #263e32;
+background: #272a33;
 }
 
 :host-context(html[data-theme='dark']) .rest-day {
-background: linear-gradient(145deg, #202a23, #18231c);
+background: linear-gradient(145deg, #1f2024, #18191d);
 }
 
 :host-context(html[data-theme='dark']) .progress-heading {

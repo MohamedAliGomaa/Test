@@ -2,7 +2,7 @@
   display: block;
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
-  color: #183b2a;
+  color: #1d202e;
 }
 
 /* Main Container */
@@ -37,9 +37,9 @@
   max-width: 590px;
   padding: 34px 38px;
   background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #e0ebe3;
+  border: 1px solid #e2e4e9;
   border-radius: 22px;
-  box-shadow: 0 18px 50px rgba(24, 75, 43, 0.10);
+  box-shadow: 0 18px 50px rgba(32, 39, 57, 0.10);
   box-sizing: border-box;
 }
 
@@ -58,8 +58,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #e6f4eb;
-  color: #187642;
+  background: #e9ebf1;
+  color: #293457;
   border-radius: 12px;
   font-size: 24px;
   font-weight: bold;
@@ -67,14 +67,14 @@
 
 .brand h1 {
   margin: 0;
-  color: #183b2a;
+  color: #1d202e;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.8px;
 }
 
 .brand h1 span {
-  color: #23834c;
+  color: #333f62;
 }
 
 /* Heading */
@@ -87,8 +87,8 @@
   display: inline-block;
   margin-bottom: 12px;
   padding: 7px 12px;
-  color: #187642;
-  background: #edf7f0;
+  color: #293457;
+  background: #eff1f5;
   border-radius: 30px;
   font-size: 10px;
   font-weight: 800;
@@ -97,7 +97,7 @@
 
 .profile-heading h2 {
   margin: 0 0 10px;
-  color: #183b2a;
+  color: #1d202e;
   font-size: 28px;
   line-height: 1.3;
   letter-spacing: -0.6px;
@@ -106,7 +106,7 @@
 .profile-heading p {
   max-width: 420px;
   margin: 0 auto;
-  color: #6d7d72;
+  color: #65686d;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -131,7 +131,7 @@
 }
 
 .form-group > label {
-  color: #294434;
+  color: #2a2e38;
   font-size: 13px;
   font-weight: 700;
 }
@@ -150,11 +150,11 @@
   width: 100%;
   height: 47px;
   padding: 0 14px;
-  border: 1px solid #dce7df;
+  border: 1px solid #dee0e5;
   border-radius: 9px;
   outline: none;
-  background: #fafcfb;
-  color: #294434;
+  background: #fafbfc;
+  color: #2a2e38;
   font-size: 13px;
   box-sizing: border-box;
   transition:
@@ -169,19 +169,19 @@
 
 .input-wrapper input:focus,
 .form-group select:focus {
-  border-color: #27834b;
-  box-shadow: 0 0 0 3px rgba(39, 131, 75, 0.09);
-  background: #fff;
+  border-color: #364263;
+  box-shadow: 0 0 0 3px rgba(54, 66, 99, 0.09);
+  background: #ffffff;
 }
 
 .input-wrapper input::placeholder {
-  color: #a0aca3;
+  color: #a3a5a9;
 }
 
 .unit {
   position: absolute;
   right: 14px;
-  color: #27834b;
+  color: #364263;
   font-size: 12px;
   font-weight: 700;
   pointer-events: none;
@@ -215,10 +215,10 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid #dce7df;
+  border: 1px solid #dee0e5;
   border-radius: 10px;
-  background: #fafcfb;
-  color: #526358;
+  background: #fafbfc;
+  color: #4d5056;
   font-size: 13px;
   font-weight: 600;
   transition: all 0.2s;
@@ -226,22 +226,22 @@
 
 .option-icon {
   font-size: 20px;
-  color: #819589;
+  color: #868891;
 }
 
 .option-card input:checked + .option-content {
-  border-color: #27834b;
-  background: #edf7f0;
-  color: #176b3a;
-  box-shadow: inset 0 0 0 1px #27834b;
+  border-color: #364263;
+  background: #eff1f5;
+  color: #26314f;
+  box-shadow: inset 0 0 0 1px #364263;
 }
 
 .option-card input:checked + .option-content .option-icon {
-  color: #187642;
+  color: #293457;
 }
 
 .option-card:focus-within .option-content {
-  outline: 2px solid #27834b;
+  outline: 2px solid #364263;
   outline-offset: 3px;
 }
 
@@ -256,22 +256,22 @@
   margin-top: 2px;
   border: none;
   border-radius: 10px;
-  background: #207744;
-  color: #fff;
+  background: #2e3a59;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 5px 13px rgba(32, 119, 68, 0.16);
+  box-shadow: 0 5px 13px rgba(46, 58, 89, 0.16);
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
 
 .submit-btn:hover {
-  background: #175f35;
+  background: #232d47;
   transform: translateY(-1px);
 }
 
 .submit-btn:focus-visible {
-  outline: 3px solid #a7d8b7;
+  outline: 3px solid #b2bacd;
   outline-offset: 3px;
 }
 
@@ -282,7 +282,7 @@
 /* Privacy Note */
 .privacy-note {
   margin: -4px 0 0;
-  color: #7b8b80;
+  color: #7f8187;
   text-align: center;
   font-size: 11px;
   line-height: 1.6;
@@ -292,21 +292,21 @@
 .error-message {
   display: block;
   margin-top: 2px;
-  color: #dc2626;
+  color: #ca3838;
   font-size: 12px;
   line-height: 1.5;
 }
 
 .input-wrapper input.invalid,
 .form-group select.invalid {
-  border-color: #dc2626;
-  background: #fffafa;
+  border-color: #ca3838;
+  background: #fefbfb;
 }
 
 .input-wrapper input.invalid:focus,
 .form-group select.invalid:focus {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  border-color: #ca3838;
+  box-shadow: 0 0 0 3px rgba(202, 56, 56, 0.1);
 }
 
 /* Responsive Design */
