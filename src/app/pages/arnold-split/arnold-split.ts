@@ -489,4 +489,10 @@ export class ArnoldSplit implements OnInit {
       exercise.image = this.fallbackImage;
     }
   }
+
+  resetDay(): void {
+    if (!this.selectedDay || !this.workouts[this.selectedDay]) return;
+    this.selectedExercises.forEach((exercise) => (exercise.completed = false));
+    this.saveDayProgress(this.selectedDay);
+  }
 }

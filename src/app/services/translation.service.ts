@@ -417,6 +417,7 @@ export class TranslationService {
       sets: 'SETS',
       reps: 'REPS',
       done: 'Done',
+      resetDay: 'Reset day',
 
       recoveryDayMessage:
         'Today is your recovery day. Take time to rest, relax, and allow your muscles to recover.',
@@ -1521,6 +1522,7 @@ export class TranslationService {
       sets: 'المجموعات',
       reps: 'التكرارات',
       done: 'تم',
+      resetDay: 'إعادة ضبط اليوم',
 
       recoveryDayMessage:
         'اليوم مخصص للاستشفاء. خذ وقتك للراحة والاسترخاء واترك عضلاتك تتعافى.',

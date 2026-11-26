@@ -327,4 +327,9 @@ export class PushPullLegs {
     exercise.completed = !exercise.completed;
     this.saveDayProgress(this.selectedDay);
   }
+
+  resetDay(): void {
+    this.selectedExercises.forEach((exercise) => (exercise.completed = false));
+    this.saveDayProgress(this.selectedDay);
+  }
 }

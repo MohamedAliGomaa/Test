@@ -232,4 +232,11 @@ export class BroSplit {
       this.saveDayProgress(this.selectedDay);
     }
   }
+
+  resetDay(): void {
+    if (!this.selectedDay || !this.workouts[this.selectedDay]) return;
+    this.selectedExercises.forEach((exercise) => (exercise.completed = false));
+    this.workouts[this.selectedDay] = this.selectedExercises;
+    this.saveDayProgress(this.selectedDay);
+  }
 }

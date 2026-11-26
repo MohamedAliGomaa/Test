@@ -254,4 +254,10 @@ export class UpperLower {
     exercise.completed = !exercise.completed;
     this.saveDayProgress(this.selectedDay);
   }
+
+  resetDay(): void {
+    if (!this.selectedDay || this.isRestDay) return;
+    this.selectedExercises.forEach((exercise) => (exercise.completed = false));
+    this.saveDayProgress(this.selectedDay);
+  }
 }
