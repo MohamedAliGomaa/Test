@@ -1,0 +1,531 @@
+<div class="dashboard-container settings-page" [attr.data-language]="language">
+<!-- Top Navbar -->
+    <header class="top-navbar">
+      <div class="page-heading">
+        <span class="eyebrow">
+          {{ language === 'ar' ? 'إعدادات حسابك' : 'YOUR PREFERENCES' }}
+        </span>
+
+        <h1>
+          {{ language === 'ar' ? 'الإعدادات' : 'Settings' }}
+        </h1>
+
+        <p>
+          {{
+            language === 'ar'
+              ? 'خصص تجربتك واجعل Healthy Life مناسبًا لك.'
+              : 'Personalize your Healthy Life experience.'
+          }}
+        </p>
+      </div>
+
+      <a routerLink="/profile" class="profile-shortcut" aria-label="My Profile">
+        <span>👤</span>
+      </a>
+    </header>
+
+    <div class="settings-content">
+
+      <!-- Hero -->
+      <section class="settings-hero">
+        <div class="hero-copy">
+          <span class="hero-badge">
+            <span class="status-dot"></span>
+            {{ language === 'ar' ? 'مساحتك الصحية' : 'YOUR HEALTHY SPACE' }}
+          </span>
+
+          <h2>
+            {{
+              language === 'ar'
+                ? 'خلّي تجربتك على مزاجك'
+                : 'Make it feel like yours.'
+            }}
+          </h2>
+
+          <p>
+            {{
+              language === 'ar'
+                ? 'تحكم في المظهر والتذكيرات وتفضيلات حسابك من مكان واحد.'
+                : 'Manage your appearance, reminders and account preferences in one place.'
+            }}
+          </p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-circle circle-one"></span>
+          <span class="hero-circle circle-two"></span>
+          <span class="hero-leaf">🌿</span>
+        </div>
+      </section>
+
+      <!-- Appearance: Moon Toggle Only -->
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon appearance-icon">🌙</div>
+
+          <div>
+            <h2>{{ language === 'ar' ? 'المظهر' : 'Appearance' }}</h2>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'اضغط على القمر للتبديل بين الوضع الفاتح والداكن.'
+                  : 'Tap the moon to switch between light and dark mode.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="moon-theme-control">
+          <div class="moon-description">
+            <span
+              class="moon-icon"
+              [class.moon-lit]="theme === 'light'"
+              aria-hidden="true">
+              {{ theme === 'dark' ? '🌑' : '🌙' }}
+            </span>
+
+            <div>
+              <strong>
+                {{
+                  theme === 'dark'
+                    ? (language === 'ar' ? 'الوضع الداكن مفعّل' : 'Dark Mode is on')
+                    : (language === 'ar' ? 'الوضع الفاتح مفعّل' : 'Light Mode is on')
+                }}
+              </strong>
+
+              <small>
+                {{
+                  language === 'ar'
+                    ? 'تغيير المظهر سيُطبّق على المشروع كله.'
+                    : 'Your appearance preference is saved for the app.'
+                }}
+              </small>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="moon-toggle"
+            [class.moon-toggle-dark]="theme === 'dark'"
+            [attr.aria-pressed]="theme === 'dark'"
+            [attr.aria-label]="
+              theme === 'dark'
+                ? (language === 'ar' ? 'تفعيل الوضع الفاتح' : 'Switch to light mode')
+                : (language === 'ar' ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')
+            "
+            (click)="toggleTheme()">
+
+            <span class="moon-toggle-icon" aria-hidden="true">
+              {{ theme === 'dark' ? '🌑' : '🌙' }}
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon notification-icon">🔔</div>
+
+          <div>
+            <h2>
+              {{ language === 'ar' ? 'التذكيرات والإشعارات' : 'Reminders & Notifications' }}
+            </h2>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'اختر التذكيرات التي تريد تفعيلها.'
+                  : 'Choose which reminders you want to enable.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">✉️</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'إشعارات البريد الإلكتروني' : 'Email Notifications' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'استقبل تحديثات ومعلومات مهمة عن حسابك.'
+                  : 'Receive important account updates by email.'
+              }}
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="emailNotifications"
+              [attr.aria-label]="language === 'ar' ? 'إشعارات البريد الإلكتروني' : 'Email notifications'">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">💧</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'تذكير بشرب المياه' : 'Water Reminders' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'ساعد نفسك على متابعة شرب المياه خلال اليوم.'
+                  : 'Stay on track with your daily water intake.'
+              }}
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="waterReminders"
+              [attr.aria-label]="language === 'ar' ? 'تذكير بشرب المياه' : 'Water reminders'">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">🌙</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'تذكير بالنوم' : 'Sleep Reminders' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'حافظ على روتين نوم منتظم.'
+                  : 'Build a more consistent sleep routine.'
+              }}
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="sleepReminders"
+              [attr.aria-label]="language === 'ar' ? 'تذكير بالنوم' : 'Sleep reminders'">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">🏋️</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'تذكير بالتمارين' : 'Workout Reminders' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'افتكر مواعيد نشاطك وتمارينك.'
+                  : 'Keep your workout routine on schedule.'
+              }}
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="workoutReminders"
+              [attr.aria-label]="language === 'ar' ? 'تذكير بالتمارين' : 'Workout reminders'">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">📊</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'التقرير الأسبوعي' : 'Weekly Progress Report' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'راجع ملخص تقدمك كل أسبوع.'
+                  : 'Get a summary of your progress each week.'
+              }}
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [(ngModel)]="weeklyReports"
+              [attr.aria-label]="language === 'ar' ? 'التقرير الأسبوعي' : 'Weekly reports'">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Language -->
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon language-icon">文</div>
+
+          <div>
+            <h2>
+              {{ language === 'ar' ? 'اللغة والمنطقة' : 'Language & Region' }}
+            </h2>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'حدد اللغة التي تفضل استخدامها.'
+                  : 'Choose your preferred display language.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">🌐</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'لغة العرض' : 'Display Language' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'سيتم تحديث النصوص المدعومة في هذه الصفحة.'
+                  : 'Change the language displayed on this page.'
+              }}
+            </p>
+          </div>
+
+          <select
+            class="setting-select"
+            [ngModel]="language"
+            (ngModelChange)="setLanguage($event)"
+            [attr.aria-label]="language === 'ar' ? 'لغة العرض' : 'Display language'">
+
+            <option value="en">🇬🇧 English</option>
+            <option value="ar">🇪🇬 العربية</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon privacy-icon">🔒</div>
+
+          <div>
+            <h2>{{ language === 'ar' ? 'الخصوصية' : 'Privacy' }}</h2>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'تحكم في تفضيلات خصوصية حسابك.'
+                  : 'Manage your account privacy preferences.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row-icon">👤</div>
+
+          <div class="setting-description">
+            <h3>
+              {{ language === 'ar' ? 'ظهور الملف الشخصي' : 'Profile Visibility' }}
+            </h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'اختر إعداد الخصوصية المفضل لديك.'
+                  : 'Choose your preferred profile visibility.'
+              }}
+            </p>
+          </div>
+
+          <select class="setting-select" [(ngModel)]="profileVisibility">
+            <option value="private">
+              {{ language === 'ar' ? 'خاص' : 'Private' }}
+            </option>
+
+            <option value="public">
+              {{ language === 'ar' ? 'عام' : 'Public' }}
+            </option>
+          </select>
+        </div>
+
+        <div class="info-banner">
+          <span>ⓘ</span>
+
+          <p>
+            {{
+              language === 'ar'
+                ? 'تفضيلات الخصوصية تُحفظ محليًا حاليًا. تطبيق قواعد الوصول الفعلية يحتاج دعم الـ Backend.'
+                : 'Privacy preferences are currently stored locally. Enforcing access rules requires backend support.'
+            }}
+          </p>
+        </div>
+      </section>
+
+      <!-- Account Security -->
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon security-icon">🛡️</div>
+
+          <div>
+            <h2>
+              {{ language === 'ar' ? 'الحساب والأمان' : 'Account & Security' }}
+            </h2>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'إدارة أمان حسابك.'
+                  : 'Manage your account security.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="security-row">
+          <div class="security-row-icon">🔑</div>
+
+          <div class="setting-description">
+            <h3>{{ language === 'ar' ? 'كلمة المرور' : 'Password' }}</h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'تغيير كلمة المرور يحتاج ربطًا بنظام تسجيل الدخول.'
+                  : 'Changing your password requires integration with authentication.'
+              }}
+            </p>
+          </div>
+
+          <span class="coming-soon">
+            {{ language === 'ar' ? 'لاحقًا' : 'Coming soon' }}
+          </span>
+        </div>
+      </section>
+
+      <!-- Save Bar -->
+      <section class="save-panel">
+        <div class="save-panel-copy">
+          <span class="save-check">✓</span>
+
+          <div>
+            <h3>{{ language === 'ar' ? 'كل شيء جاهز؟' : 'All set?' }}</h3>
+
+            <p>
+              {{
+                language === 'ar'
+                  ? 'احفظ التغييرات لتحتفظ بتفضيلاتك.'
+                  : 'Save your changes to keep your preferences.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="save-actions">
+          <button
+            type="button"
+            class="reset-button"
+            (click)="showResetConfirmation = true">
+            {{ language === 'ar' ? 'إعادة الضبط' : 'Reset' }}
+          </button>
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="saveSettings()">
+            <span>✓</span>
+            {{ language === 'ar' ? 'حفظ التغييرات' : 'Save Changes' }}
+          </button>
+        </div>
+      </section>
+
+      <!-- Save Feedback -->
+      <div *ngIf="saveMessage" class="success-message" role="status">
+        <span>✓</span>
+        {{ saveMessage }}
+      </div>
+
+      <!-- Reset Confirmation -->
+      <div
+        *ngIf="showResetConfirmation"
+        class="modal-backdrop"
+        (click)="cancelReset()">
+
+        <section
+          class="confirmation-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-title"
+          (click)="$event.stopPropagation()">
+
+          <div class="modal-icon">↻</div>
+
+          <h2 id="reset-title">
+            {{
+              language === 'ar'
+                ? 'إعادة الإعدادات الافتراضية؟'
+                : 'Reset your settings?'
+            }}
+          </h2>
+
+          <p>
+            {{
+              language === 'ar'
+                ? 'سيتم إرجاع التفضيلات إلى القيم الافتراضية.'
+                : 'Your preferences will return to their default values.'
+            }}
+          </p>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="reset-button"
+              (click)="cancelReset()">
+              {{ language === 'ar' ? 'إلغاء' : 'Cancel' }}
+            </button>
+
+            <button
+              type="button"
+              class="save-button"
+              (click)="confirmReset()">
+              {{ language === 'ar' ? 'تأكيد' : 'Confirm Reset' }}
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="settings-footer">
+        <span>🌿</span>
+
+        <p>
+          {{
+            language === 'ar'
+              ? 'خطوات صغيرة لحياة أكثر صحة.'
+              : 'Small steps toward a healthier life.'
+          }}
+        </p>
+      </footer>
+
+    </div>
+</div>

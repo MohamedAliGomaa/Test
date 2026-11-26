@@ -1,0 +1,533 @@
+<div class="cardio-page">
+
+  
+
+  <section class="cardio-hero">
+    <div class="hero-content">
+      <span class="eyebrow">{{ translation.translate('cardioHeroEyebrow') }}</span>
+      <h1>{{ translation.translate('cardioHeroTitle') }}</h1>
+      <p>
+        {{ translation.translate('cardioHeroDescription') }}
+      </p>
+    </div>
+
+
+<div class="hero-icon">🏃</div>
+
+
+  </section>
+
+  <!-- Exercise Library Summary -->
+
+  <section class="cardio-summary">
+
+
+<div class="summary-card">
+  <div class="summary-icon">🏋️</div>
+  <div>
+    <h3>{{ exercises.length }}</h3>
+    <p>{{ translation.translate('cardioAvailableExercises') }}</p>
+  </div>
+</div>
+
+<div class="summary-card">
+  <div class="summary-icon">🏠</div>
+  <div>
+    <h3>{{ translation.translate('cardioIndoor') }}</h3>
+    <p>{{ translation.translate('cardioGymActivities') }}</p>
+  </div>
+</div>
+
+<div class="summary-card">
+  <div class="summary-icon">🌳</div>
+  <div>
+    <h3>{{ translation.translate('cardioOutdoor') }}</h3>
+    <p>{{ translation.translate('cardioOutdoorActivities') }}</p>
+  </div>
+</div>
+
+
+  </section>
+
+  <!-- {{ translation.translate('cardioActivitySummary') }} -->
+
+  <section class="activity-summary">
+
+
+<div class="section-heading">
+  <div>
+    <span class="eyebrow">{{ translation.translate('cardioYourPerformance') }}</span>
+    <h2>{{ translation.translate('cardioActivitySummary') }}</h2>
+    <p>{{ translation.translate('cardioTrackPerformance') }}</p>
+  </div>
+</div>
+
+<div class="activity-stats-grid">
+
+  <div class="activity-stat-card">
+    <div class="stat-icon">🔥</div>
+    <div>
+      <h3>{{ totalCalories }}</h3>
+      <p>{{ translation.translate('cardioTotalCalories') }}</p>
+      <small>{{ translation.translate('cardioCaloriesBurned') }}</small>
+    </div>
+  </div>
+
+  <div class="activity-stat-card">
+    <div class="stat-icon">⏱️</div>
+    <div>
+      <h3>{{ totalDuration }}</h3>
+      <p>{{ translation.translate('cardioTotalDuration') }}</p>
+      <small>{{ translation.translate('cardioMinutes') }}</small>
+    </div>
+  </div>
+
+  <div class="activity-stat-card">
+    <div class="stat-icon">📍</div>
+    <div>
+      <h3>{{ totalDistance | number:'1.1-1' }}</h3>
+      <p>{{ translation.translate('cardioTotalDistance') }}</p>
+      <small>{{ translation.translate('cardioKilometers') }}</small>
+    </div>
+  </div>
+
+  <div class="activity-stat-card">
+    <div class="stat-icon">🏃</div>
+    <div>
+      <h3>{{ totalActivities }}</h3>
+      <p>{{ translation.translate('cardioTotalActivities') }}</p>
+      <small>{{ translation.translate('cardioRecordedSessions') }}</small>
+    </div>
+  </div>
+
+</div>
+
+
+  </section>
+
+  <!-- {{ translation.translate('cardioRecentActivities') }} -->
+
+  <section class="recent-activities">
+
+
+<div class="section-heading">
+  <div>
+    <span class="eyebrow">{{ translation.translate('cardioYourHistory') }}</span>
+    <h2>{{ translation.translate('cardioRecentActivities') }}</h2>
+    <p>{{ translation.translate('cardioReviewSessions') }}</p>
+  </div>
+</div>
+
+
+
+<div class="activities-list">
+
+  @for (activity of recentActivities; track activity.id) {
+
+    <div class="activity-row">
+
+      <div class="activity-icon">
+        🏃
+      </div>
+
+      <div class="activity-info">
+        <h3>{{ translateExerciseName(activity.exerciseName) }}</h3>
+        <p>{{ activity.date }}</p>
+      </div>
+
+      <div class="activity-metric">
+        <strong>{{ activity.duration }}</strong>
+        <small>{{ translation.translate('cardioMinutes') }}</small>
+      </div>
+
+      <div class="activity-metric">
+        <strong>
+          {{ activity.distance ?? 0 }}
+        </strong>
+        <small>{{ translation.translate('cardioKm') }}</small>
+      </div>
+
+      <div class="activity-calories">
+        @if (activity.calories !== null) {
+          <strong>🔥 {{ activity.calories }}</strong>
+          <small>Calories</small>
+        } @else {
+          <strong>—</strong>
+          <small>{{ translation.translate('cardioCaloriesNotAvailable') }}</small>
+        }
+      </div>
+
+    </div>
+
+  } @empty {
+
+    <div class="empty-state">
+      <span>🏃</span>
+      <h3>{{ translation.translate('cardioNoActivities') }}</h3>
+      <p>{{ translation.translate('cardioStartFirstActivity') }}</p>
+    </div>
+
+  }
+
+</div>
+
+
+  </section>
+
+  <!-- Exercise Library -->
+
+  <section class="exercise-library">
+
+
+<div class="section-heading">
+  <div>
+    <span class="eyebrow">{{ translation.translate('cardioExplore') }}</span>
+    <h2>{{ translation.translate('cardioExercisesTitle') }}</h2>
+    <p>{{ translation.translate('cardioFindActivity') }}</p>
+  </div>
+
+  <span class="exercise-count">
+    {{ filteredExercises.length }} {{ translation.translate('cardioExercises') }}
+  </span>
+</div>
+
+<!-- Search -->
+<div class="search-container">
+
+  <span class="search-icon">⌕</span>
+
+  <input
+    #searchInput
+    type="text"
+    placeholder="{{ translation.translate('cardioSearchPlaceholder') }}"
+    (input)="searchExercises(searchInput.value)"
+  />
+
+  @if (searchTerm) {
+    <button
+      type="button"
+      class="clear-search"
+      (click)="resetFilters()"
+    >
+      Clear
+    </button>
+  }
+
+</div>
+
+<!-- Category Filters -->
+<div class="filter-section">
+
+  <h3>{{ translation.translate('cardioExerciseCategory') }}</h3>
+
+  <div class="filter-buttons">
+
+    @for (category of categories; track category) {
+
+      <button
+        type="button"
+        class="filter-button"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)"
+      >
+        {{ translateValue(category) }}
+      </button>
+
+    }
+
+  </div>
+
+</div>
+
+<!-- Intensity Filters -->
+<div class="filter-section">
+
+  <h3>{{ translation.translate('cardioIntensityLevel') }}</h3>
+
+  <div class="filter-buttons">
+
+    @for (intensity of intensityFilters; track intensity) {
+
+      <button
+        type="button"
+        class="filter-button intensity-button"
+        [class.active]="selectedIntensity === intensity"
+        (click)="selectIntensity(intensity)"
+      >
+        {{ translateValue(intensity) }}
+      </button>
+
+    }
+
+  </div>
+
+</div>
+
+<!-- Exercises Grid -->
+<div class="cardio-grid">
+
+  @for (exercise of filteredExercises; track exercise.id) {
+
+    <article class="cardio-card">
+
+      <div class="cardio-image">
+
+        @if (exercise.image) {
+
+          <img
+            [src]="exercise.image"
+            [alt]="translateExerciseName(exercise.name)"
+            loading="lazy"
+          />
+
+        } @else {
+
+          <div class="image-placeholder">
+            <span>🏃</span>
+            <small>{{ translation.translate('cardioExerciseImage') }}</small>
+          </div>
+
+        }
+
+        <span class="category-badge">
+          {{ translateValue(exercise.category) }}
+        </span>
+
+      </div>
+
+      <div class="cardio-card-content">
+
+        <div class="exercise-title-row">
+          <h3>{{ translateExerciseName(exercise.name) }}</h3>
+        </div>
+
+        <p class="exercise-description">
+          {{ translateDescription(exercise.description) }}
+        </p>
+
+        <div class="exercise-details">
+
+          <div class="detail-item">
+            <span>🎯</span>
+            <div>
+              <small>{{ translation.translate('cardioTarget') }}</small>
+              <p>{{ translateValue(exercise.target) }}</p>
+            </div>
+          </div>
+
+          <div class="detail-row">
+
+            <div class="detail-item">
+              <span>⚡</span>
+              <div>
+                <small>{{ translation.translate('cardioIntensity') }}</small>
+                <p>{{ translateValue(exercise.type) }}</p>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span>⏱️</span>
+              <div>
+                <small>{{ translation.translate('cardioDuration') }}</small>
+                <p>{{ exercise.duration }}</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="cardio-card-footer">
+
+          <span
+            class="difficulty-badge"
+            [class.beginner]="exercise.difficulty === 'Beginner'"
+            [class.intermediate]="exercise.difficulty === 'Intermediate'"
+            [class.advanced]="exercise.difficulty === 'Advanced'"
+          >
+            {{ translateValue(exercise.difficulty) }}
+          </span>
+
+          <button
+            type="button"
+            class="details-button"
+            (click)="viewExercise(exercise)"
+          >
+            {{ translation.translate('cardioViewDetails') }} <span>→</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  } @empty {
+
+    <div class="empty-state">
+      <span>🔍</span>
+      <h3>{{ translation.translate('cardioNoExercisesFound') }}</h3>
+      <p>{{ translation.translate('cardioChangeSearchFilters') }}</p>
+
+      <button
+        type="button"
+        class="details-button"
+        (click)="resetFilters()"
+      >
+        {{ translation.translate('cardioResetFilters') }}
+      </button>
+    </div>
+
+  }
+
+</div>
+
+
+  </section>
+
+  <!-- Exercise Details Modal -->
+
+@if (selectedExercise) {
+
+
+<div
+  class="modal-overlay"
+  (click)="closeExerciseDetails()"
+>
+
+  <div
+    class="exercise-modal"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="modal-header">
+
+      <div>
+        <span class="eyebrow">{{ translation.translate('cardioActivityDetails') }}</span>
+        <h2>{{ translateExerciseName(selectedExercise.name) }}</h2>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        (click)="closeExerciseDetails()"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <div class="modal-exercise-info">
+
+      <div class="modal-info-item">
+        <small>{{ translation.translate('cardioCategory') }}</small>
+        <strong>{{ translateValue(selectedExercise.category) }}</strong>
+      </div>
+
+      <div class="modal-info-item">
+        <small>{{ translation.translate('cardioIntensity') }}</small>
+        <strong>{{ translateValue(selectedExercise.type) }}</strong>
+      </div>
+
+      <div class="modal-info-item">
+        <small>{{ translation.translate('cardioDifficulty') }}</small>
+        <strong>{{ translateValue(selectedExercise.difficulty) }}</strong>
+      </div>
+
+    </div>
+
+    <p class="modal-description">
+      {{ translateDescription(selectedExercise.description) }}
+    </p>
+
+    <!-- Activity Form -->
+    <div class="activity-form">
+
+      <h3>{{ translation.translate('cardioRecordActivity') }}</h3>
+
+      <div class="form-group">
+
+        <label for="activity-duration">
+          Duration ({{ translation.translate('cardioMinutes') }})
+        </label>
+
+        <input
+          id="activity-duration"
+          type="number"
+          min="1"
+          [value]="activityDuration"
+          (input)="updateDuration(+$any($event.target).value)"
+        />
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="activity-distance">
+          Distance ({{ translation.translate('cardioKilometers') }}) - Optional
+        </label>
+
+        <input
+          id="activity-distance"
+          type="number"
+          min="0"
+          step="0.1"
+          placeholder="{{ translation.translate('cardioEnterDistance') }}"
+          [value]="activityDistance ?? ''"
+          (input)="updateDistance(+$any($event.target).value)"
+        />
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="activity-date">
+          {{ translation.translate('cardioActivityDate') }}
+        </label>
+
+        <input
+          id="activity-date"
+          type="date"
+          [(ngModel)]="activityDate"
+        />
+
+      </div>
+
+      @if (activityMessage) {
+        <p class="activity-error-message" role="alert">
+          {{ activityMessage }}
+        </p>
+      }
+
+      <div class="calories-notice">
+        <span>🔥</span>
+
+        <p>
+          {{ translation.translate('cardioCaloriesNotice') }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="save-activity-button"
+        (click)="saveActivity()"
+      >
+        {{ translation.translate('cardioSaveActivity') }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+}
+
+  <!-- Footer -->
+
+  <footer class="cardio-footer">
+    {{ translation.translate('cardioFooter') }}
+  </footer>
+
+</div>

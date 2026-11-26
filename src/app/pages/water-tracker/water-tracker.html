@@ -1,0 +1,221 @@
+<!-- Shared Sidebar -->
+<main class="main-content">
+    <div class="water-page">
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">HEALTHY LIFE</span>
+          <h1>{{ t('waterTitle') }} <span class="water-icon">💧</span></h1>
+          <p class="page-subtitle">
+            {{ t('waterSubtitle') }}
+          </p>
+        </div>
+
+        <div class="today-badge">
+          <span class="calendar-icon">📅</span>
+          <span>{{ todayEntries.length }} {{ t('waterEntriesToday') }}</span>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="message error-message" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </div>
+      <div class="message success-message" *ngIf="successMessage" role="status">
+        {{ successMessage }}
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-card" *ngIf="isLoading">
+        {{ t('waterLoading') }}
+      </div>
+
+      <ng-container *ngIf="!isLoading">
+        <!-- Daily Overview -->
+        <section class="overview-card">
+          <div class="overview-heading">
+            <div>
+              <h2>{{ t('waterDailyHydration') }}</h2>
+              <p>{{ t('waterTargetDescription') }}</p>
+            </div>
+            <span class="goal-badge">{{ t('waterDailyGoal') }}</span>
+          </div>
+
+          <div class="hydration-content">
+            <div
+              class="progress-circle"
+              role="progressbar"
+              [attr.aria-valuenow]="progressPercentage"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [style.--progress]="progressPercentage + '%'"
+            >
+              <div class="progress-circle-inner">
+                <span class="drop-icon">💧</span>
+                <strong>{{ progressPercentage }}%</strong>
+                <span class="progress-label">{{ t('waterCompleted') }}</span>
+              </div>
+            </div>
+
+            <div class="hydration-details">
+              <div class="consumed-value">
+                <span class="detail-label">{{ t('waterConsumed') }}</span>
+                <strong>{{ consumedMl | number }} <small>ml</small></strong>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" [style.width]="progressPercentage + '%' "></div>
+              </div>
+
+              <div class="goal-comparison">
+                <div>
+                  <span class="detail-label">{{ t('waterDailyGoal') }}</span>
+                  <strong>{{ dailyGoalMl | number }} ml</strong>
+                </div>
+                <div>
+                  <span class="detail-label">{{ t('waterRemaining') }}</span>
+                  <strong>{{ remainingMl | number }} ml</strong>
+                </div>
+              </div>
+
+              <p class="goal-reached" *ngIf="dailyGoalMl > 0 && consumedMl >= dailyGoalMl">
+                {{ t('waterGoalReached') }}
+              </p>
+              <p class="profile-warning" *ngIf="dailyGoalMl === 0">
+                Complete your profile and add your current weight to calculate
+                your daily water target.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Add -->
+        <section class="content-card quick-add-card">
+          <div class="section-heading">
+            <div><span class="section-icon">➕</span><h2>{{ t('waterQuickAdd') }}</h2></div>
+            <p>{{ t('waterQuickAddDescription') }}</p>
+          </div>
+
+          <div class="quick-add-options">
+            <button type="button" class="amount-button" *ngFor="let amount of quickAmounts" (click)="addWater(amount)">
+              <span class="amount-icon">💧</span>
+              <strong>+{{ amount }} ml</strong>
+            </button>
+          </div>
+
+          <form class="custom-water-form" (ngSubmit)="addCustomWater()">
+            <label for="customAmount">{{ t('waterCustomAmount') }}</label>
+            <div class="custom-input-row">
+              <input id="customAmount" name="customAmount" type="number" min="1" step="1" [(ngModel)]="customAmount" required placeholder="{{ t('waterEnterAmount') }}" />
+              <span class="input-unit">ml</span>
+              <button type="submit" class="primary-button">+ {{ t('waterAddButton') }}</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-grid">
+          <article class="stat-card">
+            <div class="stat-icon consumed-icon">💧</div>
+            <span class="stat-label">{{ t('waterTodayIntake') }}</span>
+            <strong>{{ consumedMl | number }} ml</strong>
+            <span class="stat-description">{{ t('waterTotalRecorded') }}</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon average-icon">📊</div>
+            <span class="stat-label">{{ t('waterWeeklyAverage') }}</span>
+            <strong>{{ weeklyAverageMl | number }} ml</strong>
+            <span class="stat-description">{{ t('waterAverageDaily') }}</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon target-icon">🎯</div>
+            <span class="stat-label">{{ t('waterGoalsReached') }}</span>
+            <strong>{{ daysGoalReached }} / 7</strong>
+            <span class="stat-description">{{ t('waterDaysMeetingGoal') }}</span>
+          </article>
+        </section>
+
+        <!-- {{ t('waterTodayLog') }} -->
+        <section class="content-card water-log-card">
+          <div class="section-heading log-heading">
+            <div><span class="section-icon">📝</span><h2>{{ t('waterTodayLog') }}</h2></div>
+            <span class="entries-count">{{ todayEntries.length }} {{ t('waterEntries') }}</span>
+          </div>
+
+          <div class="empty-state" *ngIf="todayEntries.length === 0">
+            <span class="empty-icon">🥤</span>
+            <h3>{{ t('waterNoRecorded') }}</h3>
+            <p>{{ t('waterFirstGlass') }}</p>
+          </div>
+
+          <div class="water-entries" *ngIf="todayEntries.length > 0">
+            <div class="water-entry" *ngFor="let entry of todayEntries">
+              <div class="entry-icon">💧</div>
+              <div class="entry-info">
+                <strong>{{ entry.amountMl | number }} ml</strong>
+                <span>{{ entry.createdAt | date:'shortTime' }}</span>
+              </div>
+              <button type="button" class="delete-button" (click)="deleteEntry(entry.id)" [attr.aria-label]="t('waterDeleteAria').replace('{amount}', entry.amountMl.toString())">{{ t('waterDelete') }}</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Statistics -->
+        <section class="content-card weekly-card">
+          <div class="section-heading">
+            <div><span class="section-icon">📈</span><h2>{{ t('waterWeeklyStats') }}</h2></div>
+            <p>{{ t('waterLastSevenDays') }}</p>
+          </div>
+
+          <div class="weekly-chart">
+            <div class="chart-column" *ngFor="let day of weeklyHistory">
+              <span class="chart-value">{{ day.totalMl | number }}</span>
+              <div class="chart-bar-container">
+                <div class="chart-bar" [class.goal-met]="dailyGoalMl > 0 && day.totalMl >= dailyGoalMl" [style.height]="getBarHeight(day.totalMl) + '%'" [attr.title]="day.totalMl + ' ml'"></div>
+              </div>
+              <span class="chart-date">{{ getDayLabel(day.date) }}</span>
+              <span class="chart-day">{{ day.date | date:'d/M' }}</span>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-dot"></span>
+            <span>{{ t('waterChartLegend') }}</span>
+          </div>
+        </section>
+
+        <!-- Reminders -->
+        <section class="content-card reminders-card">
+          <div class="section-heading">
+            <div><span class="section-icon">🔔</span><h2>{{ t('waterReminders') }}</h2></div>
+            <p>{{ t('waterReminderDescription') }}</p>
+          </div>
+
+          <div class="reminder-settings">
+            <div class="reminder-description">
+              <strong>{{ t('waterEnableReminders') }}</strong>
+              <span>{{ t('waterReceiveNotification') }}</span>
+            </div>
+            <button type="button" class="toggle-button" [class.toggle-active]="remindersEnabled" [attr.aria-pressed]="remindersEnabled" (click)="toggleReminders()">
+              {{ remindersEnabled ? t('waterEnabled') : t('waterDisabled') }}
+            </button>
+          </div>
+
+          <div class="reminder-interval">
+            <label for="reminderInterval">{{ t('waterReminderInterval') }}</label>
+            <select id="reminderInterval" name="reminderInterval" [ngModel]="reminderIntervalMinutes" (ngModelChange)="setReminderInterval($event)">
+              <option [ngValue]="30">{{ t('waterEvery30') }}</option>
+              <option [ngValue]="45">{{ t('waterEvery45') }}</option>
+              <option [ngValue]="60">{{ t('waterEvery60') }}</option>
+              <option [ngValue]="90">{{ t('waterEvery90') }}</option>
+              <option [ngValue]="120">{{ t('waterEvery2Hours') }}</option>
+            </select>
+          </div>
+
+          <p class="reminder-note">
+            Browser notifications require permission. Reminders run only while
+            this page remains open.
+          </p>
+        </section>
+      </ng-container>
+    </div>

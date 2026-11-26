@@ -1,0 +1,528 @@
+<div class="workouts-container arnold-container">
+
+  <main class="main-content arnold-main">
+
+
+<header class="top-navbar"></header>
+
+<!-- Hero -->
+<section class="arnold-hero bro-hero">
+
+  <div class="hero-overlay">
+
+    <span class="hero-label">
+      {{ translation.translate('broProgramLabel') }}
+    </span>
+
+    <h1>{{ translation.translate('broSplit') }}</h1>
+
+    <p>
+      {{ translation.translate('broHeroDescription') }}
+    </p>
+
+    <a routerLink="/workouts" class="back-button">
+      <span>←</span>
+      {{ translation.translate('backToWorkouts') }}
+    </a>
+
+  </div>
+
+</section>
+
+<!-- Summary -->
+<section class="summary-grid">
+
+  <article class="summary-card">
+    <span class="summary-icon">🏋️</span>
+    <div>
+      <h3>{{ translation.translate('sevenDays') }}</h3>
+      <p>{{ translation.translate('weeklySchedule') }}</p>
+    </div>
+  </article>
+
+  <article class="summary-card">
+    <span class="summary-icon">💪</span>
+    <div>
+      <h3>{{ translation.translate('fiveMuscleGroups') }}</h3>
+      <p>{{ translation.translate('trainingSessions') }}</p>
+    </div>
+  </article>
+
+  <article class="summary-card">
+    <span class="summary-icon">🛌</span>
+    <div>
+      <h3>{{ translation.translate('twoDays') }}</h3>
+      <p>{{ translation.translate('restRecovery') }}</p>
+    </div>
+  </article>
+
+</section>
+
+<!-- Weekly Schedule -->
+<section class="schedule-section">
+
+  <div class="section-heading">
+
+    <div>
+      <span class="eyebrow">
+        {{ translation.translate('yourWeek') }}
+      </span>
+
+      <h2>
+        {{ translation.translate('weeklyTrainingSchedule') }}
+      </h2>
+
+      <p>
+        {{ translation.translate('chooseTrainingDay') }}
+      </p>
+    </div>
+
+    <span class="schedule-label">
+      BRO SPLIT
+    </span>
+
+  </div>
+
+  <div class="week-grid">
+
+    <!-- Saturday - Chest -->
+    <article
+      class="day-card"
+      [class.selected]="selectedDay === 'saturday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('chestTraining')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('saturday') }}
+        </span>
+
+        <h3>{{ translation.translate('muscleChest') }}</h3>
+
+        <p>
+          4 {{ translation.translate('exercises') }}
+          · {{ translation.translate('muscleChest') }}
+        </p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('saturday')">
+
+          {{ translation.translate('viewWorkout') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Sunday - Back -->
+    <article
+      class="day-card"
+      [class.selected]="selectedDay === 'sunday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('backTraining')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('sunday') }}
+        </span>
+
+        <h3>{{ translation.translate('muscleBack') }}</h3>
+
+        <p>
+          4 {{ translation.translate('exercises') }}
+          · {{ translation.translate('muscleBack') }}
+        </p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('sunday')">
+
+          {{ translation.translate('viewWorkout') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Monday - Shoulders -->
+    <article
+      class="day-card"
+      [class.selected]="selectedDay === 'monday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('shoulderTraining')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('monday') }}
+        </span>
+
+        <h3>{{ translation.translate('muscleShoulders') }}</h3>
+
+        <p>
+          4 {{ translation.translate('exercises') }}
+          · {{ translation.translate('muscleShoulders') }}
+        </p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('monday')">
+
+          {{ translation.translate('viewWorkout') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Tuesday - Rest -->
+    <article
+      class="day-card rest-day"
+      [class.selected]="selectedDay === 'tuesday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('relaxationRecovery')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('tuesday') }}
+        </span>
+
+        <h3>{{ translation.translate('restDay') }}</h3>
+
+        <p>{{ translation.translate('recoveryRelaxation') }}</p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('tuesday')">
+
+          {{ translation.translate('viewRestDay') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Wednesday - Arms -->
+    <article
+      class="day-card"
+      [class.selected]="selectedDay === 'wednesday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('armTraining')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('wednesday') }}
+        </span>
+
+        <h3>{{ translation.translate('muscleArms') }}</h3>
+
+        <p>
+          5 {{ translation.translate('exercises') }}
+          · {{ translation.translate('biceps') }}
+          &amp;
+          {{ translation.translate('triceps') }}
+        </p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('wednesday')">
+
+          {{ translation.translate('viewWorkout') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Thursday - Legs -->
+    <article
+      class="day-card"
+      [class.selected]="selectedDay === 'thursday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('legTraining')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('thursday') }}
+        </span>
+
+        <h3>{{ translation.translate('muscleLegs') }}</h3>
+
+        <p>
+          5 {{ translation.translate('exercises') }}
+          · {{ translation.translate('lowerBody') }}
+        </p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('thursday')">
+
+          {{ translation.translate('viewWorkout') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+    <!-- Friday - Rest -->
+    <article
+      class="day-card rest-day"
+      [class.selected]="selectedDay === 'friday'">
+
+      <img
+        class="day-image"
+        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80"
+        [alt]="translation.translate('restRecovery')"
+        loading="lazy">
+
+      <div class="day-card-content">
+
+        <span class="day-name">
+          {{ translation.translate('friday') }}
+        </span>
+
+        <h3>{{ translation.translate('restDay') }}</h3>
+
+        <p>{{ translation.translate('recoveryRelaxation') }}</p>
+
+        <button
+          type="button"
+          class="day-button"
+          (click)="selectDay('friday')">
+
+          {{ translation.translate('viewRestDay') }}
+          <span>→</span>
+
+        </button>
+
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- Selected Workout -->
+<section class="selected-workout" id="selected-workout">
+
+  <!-- Training Day -->
+  @if (selectedDay && selectedExercises.length > 0) {
+
+    <div class="section-heading exercise-section-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          {{ translation.translate('yourExercises') }}
+        </span>
+
+        <h2>{{ selectedWorkoutTitle }}</h2>
+
+        <p>
+          {{ translation.translate('exerciseInstructions') }}
+        </p>
+
+      </div>
+
+      <span class="exercise-count">
+        {{ selectedExercises.length }}
+        {{ translation.translate('exercises') }}
+      </span>
+
+    </div>
+
+    <!-- Workout Progress -->
+    <div class="workout-progress">
+
+      <div class="progress-heading">
+
+        <span>
+          {{ translation.translate('workoutProgress') }}
+        </span>
+
+        <strong>
+          {{ completedCount }}
+          /
+          {{ selectedExercises.length }}
+          {{ translation.translate('completed') }}
+        </strong>
+
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        [attr.aria-label]="translation.translate('workoutProgress')"
+        [attr.aria-valuenow]="progressPercentage"
+        aria-valuemin="0"
+        aria-valuemax="100">
+
+        <div
+          class="progress-fill"
+          [style.width.%]="progressPercentage">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Exercise List -->
+    <div class="exercise-list">
+
+      @for (
+        exercise of selectedExercises;
+        track exercise.name;
+        let i = $index
+      ) {
+
+        <article
+          class="exercise-card"
+          [class.completed]="exercise.completed">
+
+          <img
+            class="exercise-image"
+            [src]="exercise.image"
+            [alt]="translateExerciseName(exercise.name)"
+            loading="lazy">
+
+          <div class="exercise-info">
+
+            <span class="exercise-number">
+              {{ translation.translate('exercise') }}
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
+
+            <h3>
+              {{ translateExerciseName(exercise.name) }}
+            </h3>
+
+            <p>
+              {{ translateMuscle(exercise.muscle) }}
+            </p>
+
+          </div>
+
+          <div class="exercise-details">
+
+            <div class="exercise-stat">
+              <strong>{{ exercise.sets }}</strong>
+              <span>{{ translation.translate('sets') }}</span>
+            </div>
+
+            <div class="exercise-stat">
+              <strong>{{ exercise.reps }}</strong>
+              <span>{{ translation.translate('reps') }}</span>
+            </div>
+
+          </div>
+
+          <label class="completed-control">
+
+            <input
+              type="checkbox"
+              [checked]="exercise.completed"
+              (change)="toggleExercise(exercise)">
+
+            <span>
+              {{ translation.translate('done') }}
+            </span>
+
+          </label>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+  <!-- Rest Day -->
+  @else if (selectedDay === 'tuesday' || selectedDay === 'friday') {
+
+    <div class="empty-workout">
+
+      <span class="empty-icon">🛌</span>
+
+      <h2>{{ selectedWorkoutTitle }}</h2>
+
+      <p>
+        {{ translation.translate('recoveryDayMessage') }}
+      </p>
+
+    </div>
+
+  }
+
+  <!-- No Day Selected -->
+  @else {
+
+    <div class="empty-workout">
+
+      <span class="empty-icon">🏋️</span>
+
+      <h2>
+        {{ translation.translate('readyToTrain') }}
+      </h2>
+
+      <p>
+        {{ translation.translate('selectTrainingDayMessage') }}
+      </p>
+
+    </div>
+
+  }
+
+</section>
+
+<!-- Footer -->
+<footer class="page-footer">
+  {{ translation.translate('broFooter') }}
+</footer>
+
+
+  </main>
+
+</div>

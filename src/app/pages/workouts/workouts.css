@@ -1,0 +1,328 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #243b32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.workouts-container {
+  --primary: #26845b;
+  --primary-dark: #176b46;
+  --primary-light: #e8f5ed;
+  --text: #243b32;
+  --muted: #84928a;
+  --border: #e9efeb;
+
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #f7faf8;
+}
+
+.main-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 36px 25px;
+}
+
+/* Top Navbar — No Search, Notifications, or Avatar */
+.top-navbar {
+  min-height: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Heading */
+.workouts-header {
+  max-width: 850px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.workouts-header h1 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: clamp(25px, 2.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.header-description {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Workout Program Cards */
+.workout-programs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.program-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 27px 22px 23px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgb(30 75 49 / 4%);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-6px);
+  border-color: #b6dec4;
+  box-shadow: 0 12px 28px rgb(30 75 49 / 9%);
+}
+
+/* Circular Images */
+.program-image {
+  width: clamp(120px, 11vw, 165px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  overflow: hidden;
+  margin-bottom: 22px;
+  border: 5px solid var(--primary-light);
+  border-radius: 50%;
+  background: #e8f5ed;
+  box-shadow: 0 4px 14px rgb(38 132 91 / 12%);
+}
+
+.program-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.program-card:hover .program-image img {
+  transform: scale(1.08);
+}
+
+/* Individual Program Accents */
+.pro-image { border-color: #b9e1ed; }
+.arnold-image { border-color: #f2d7b7; }
+.anterior-image { border-color: #bfe5ce; }
+.ppl-image { border-color: #d7c9ed; }
+.upper-lower-image { border-color: #c9d9ed; }
+.cardio-image { border-color: #f5c6c6; }
+
+.program-card h2 {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.program-card p {
+  flex: 1;
+  width: 100%;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.program-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.program-button:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+  box-shadow: 0 5px 12px rgb(38 132 91 / 18%);
+}
+
+.program-button:focus-visible {
+  outline: 3px solid #9dd4b3;
+  outline-offset: 3px;
+}
+
+/* Footer */
+.workouts-footer {
+  max-width: 1400px;
+  margin: 45px auto 0;
+  padding: 20px 0 5px;
+  border-top: 1px solid var(--border);
+  color: #91a096;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Dark Theme */
+:host-context(html[data-theme='dark']) .workouts-container {
+  --primary: #39845a;
+  --primary-dark: #2e704b;
+  --primary-light: #263e32;
+  --text: #e5eee8;
+  --muted: #a0b1a6;
+  --border: #35443b;
+  background: #151d18;
+  color: var(--text);
+}
+
+:host-context(html[data-theme='dark']) .program-card {
+  background: #202a23;
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 12%);
+}
+
+:host-context(html[data-theme='dark']) .program-card:hover {
+  border-color: #527a60;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 22%);
+}
+
+:host-context(html[data-theme='dark']) .program-image {
+  background: #263e32;
+}
+
+:host-context(html[data-theme='dark']) .workouts-footer {
+  color: #899b8e;
+}
+
+/* Medium Screens */
+@media (max-width: 1200px) {
+  .main-content {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .workout-programs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .program-image {
+    width: 155px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 850px) {
+  .main-content {
+    width: 100%;
+    margin: 0;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .workouts-header {
+    margin-bottom: 30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .main-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .top-navbar {
+    margin-bottom: 28px;
+  }
+
+  .workout-programs {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .program-card {
+    padding: 24px 20px;
+  }
+
+  .program-image {
+    width: 150px;
+  }
+
+  .program-card h2 {
+    min-height: auto;
+    font-size: 18px;
+  }
+
+  .program-card p {
+    flex: initial;
+    font-size: 13px;
+  }
+
+  .workouts-header h1 {
+    font-size: 25px;
+  }
+
+  .workouts-footer {
+    margin-top: 30px;
+  }
+}
+
+/* RTL Support */
+:host-context(html[dir='rtl']) .workouts-container {
+  direction: rtl;
+}
+
+:host-context(html[dir='rtl']) .workouts-header,
+:host-context(html[dir='rtl']) .program-card {
+  text-align: center;
+}
+
+/* Accessibility */
+.workouts-container button:focus-visible {
+  outline: 3px solid rgba(38, 132, 91, 0.28);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workouts-container *,
+  .workouts-container *::before,
+  .workouts-container *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

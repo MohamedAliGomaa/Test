@@ -5,13 +5,13 @@
     <div class="brand">
       <div class="brand-icon">✚</div>
       <h1>Healthy<span>Life</span></h1>
-      <p>Let's start your journey toward a healthier lifestyle.</p>
+      <p>{{ t('regTagline') }}</p>
     </div>
 
     <!-- Heading -->
     <div class="auth-heading">
-      <h2>Create Your Account</h2>
-      <p>Join us and start building healthier habits.</p>
+      <h2>{{ t('regTitle') }}</h2>
+      <p>{{ t('regSub') }}</p>
     </div>
 
     <!-- Registration Form -->
@@ -23,19 +23,19 @@
     >
 
       <!-- Personal Information -->
-      <h3 class="section-title">PERSONAL INFORMATION</h3>
+      <h3 class="section-title">{{ t('regPersonal') }}</h3>
 
       <div class="form-grid">
 
         <!-- First Name -->
         <div class="form-group">
-          <label for="firstName">First Name</label>
+          <label for="firstName">{{ t('regFirst') }}</label>
 
           <input
             type="text"
             id="firstName"
             formControlName="firstName"
-            placeholder="First name"
+            [placeholder]="t('phFirst')"
             autocomplete="given-name"
             [class.invalid]="f['firstName'].invalid && f['firstName'].touched"
             [attr.aria-invalid]="f['firstName'].invalid && f['firstName'].touched"
@@ -43,20 +43,20 @@
 
           @if (f['firstName'].hasError('required') && f['firstName'].touched) {
             <small class="error-message">
-              First name is required.
+              {{ t('regFirstReq') }}
             </small>
           }
         </div>
 
         <!-- Last Name -->
         <div class="form-group">
-          <label for="lastName">Last Name</label>
+          <label for="lastName">{{ t('regLast') }}</label>
 
           <input
             type="text"
             id="lastName"
             formControlName="lastName"
-            placeholder="Last name"
+            [placeholder]="t('phLast')"
             autocomplete="family-name"
             [class.invalid]="f['lastName'].invalid && f['lastName'].touched"
             [attr.aria-invalid]="f['lastName'].invalid && f['lastName'].touched"
@@ -64,14 +64,14 @@
 
           @if (f['lastName'].hasError('required') && f['lastName'].touched) {
             <small class="error-message">
-              Last name is required.
+              {{ t('regLastReq') }}
             </small>
           }
         </div>
 
         <!-- Date of Birth -->
         <div class="form-group">
-          <label for="dateOfBirth">Date of Birth</label>
+          <label for="dateOfBirth">{{ t('regDob') }}</label>
 
           <input
             type="date"
@@ -85,20 +85,20 @@
 
           @if (f['dateOfBirth'].hasError('required') && f['dateOfBirth'].touched) {
             <small class="error-message">
-              Date of birth is required.
+              {{ t('regDobReq') }}
             </small>
           }
 
           @if (f['dateOfBirth'].hasError('futureDate') && f['dateOfBirth'].touched) {
             <small class="error-message">
-              Date cannot be in the future.
+              {{ t('regDobFuture') }}
             </small>
           }
         </div>
 
         <!-- Phone Number -->
         <div class="form-group">
-          <label for="phone">Phone Number</label>
+          <label for="phone">{{ t('regPhone') }}</label>
 
           <input
             type="tel"
@@ -110,17 +110,17 @@
             [attr.aria-invalid]="f['phone'].invalid && f['phone'].touched"
           />
 
-          <small>Include your country code.</small>
+          <small>{{ t('regPhoneHint') }}</small>
 
           @if (f['phone'].hasError('required') && f['phone'].touched) {
             <small class="error-message">
-              Phone number is required.
+              {{ t('regPhoneReq') }}
             </small>
           }
 
           @if (f['phone'].hasError('pattern') && f['phone'].touched) {
             <small class="error-message">
-              Enter a valid phone number.
+              {{ t('regPhoneInvalid') }}
             </small>
           }
         </div>
@@ -128,11 +128,11 @@
       </div>
 
       <!-- Account Details -->
-      <h3 class="section-title">ACCOUNT DETAILS</h3>
+      <h3 class="section-title">{{ t('regAccount') }}</h3>
 
       <!-- Email -->
       <div class="form-group">
-        <label for="email">Email Address</label>
+        <label for="email">{{ t('authEmailAddress') }}</label>
 
         <input
           type="email"
@@ -146,13 +146,13 @@
 
         @if (f['email'].hasError('required') && f['email'].touched) {
           <small class="error-message">
-            Email address is required.
+            {{ t('regEmailReq') }}
           </small>
         }
 
         @if (f['email'].hasError('email') && f['email'].touched) {
           <small class="error-message">
-            Enter a valid email address.
+            {{ t('regEmailInvalid') }}
           </small>
         }
       </div>
@@ -162,14 +162,14 @@
 
         <!-- Password -->
         <div class="form-group">
-          <label for="password">Password</label>
+          <label for="password">{{ t('authPassword') }}</label>
 
           <div class="password-wrapper">
             <input
               [type]="showPassword ? 'text' : 'password'"
               id="password"
               formControlName="password"
-              placeholder="At least 8 characters"
+              [placeholder]="t('phPwMin')"
               autocomplete="new-password"
               [class.invalid]="f['password'].invalid && f['password'].touched"
               [attr.aria-invalid]="f['password'].invalid && f['password'].touched"
@@ -179,7 +179,7 @@
               type="button"
               class="toggle-password"
               (click)="showPassword = !showPassword"
-              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              [attr.aria-label]="showPassword ? t('authHidePw') : t('authShowPw')"
               [attr.aria-pressed]="showPassword"
             >
               @if (!showPassword) {
@@ -222,33 +222,33 @@
 
           @if (f['password'].hasError('required') && f['password'].touched) {
             <small class="error-message">
-              Password is required.
+              {{ t('regPwReq') }}
             </small>
           }
 
           @if (f['password'].hasError('minlength') && f['password'].touched) {
             <small class="error-message">
-              Use at least 8 characters.
+              {{ t('regPwMin') }}
             </small>
           }
 
           @if (f['password'].hasError('pattern') && f['password'].touched) {
             <small class="error-message">
-              Include at least one uppercase letter and one special character.
+              {{ t('regPwRule') }}
             </small>
           }
         </div>
 
         <!-- Confirm Password -->
         <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
+          <label for="confirmPassword">{{ t('regConfirm') }}</label>
 
           <div class="password-wrapper">
             <input
               [type]="showConfirmPassword ? 'text' : 'password'"
               id="confirmPassword"
               formControlName="confirmPassword"
-              placeholder="Repeat your password"
+              [placeholder]="t('phRepeat')"
               autocomplete="new-password"
               [class.invalid]="
                 (f['confirmPassword'].invalid && f['confirmPassword'].touched) ||
@@ -264,7 +264,7 @@
               type="button"
               class="toggle-password"
               (click)="showConfirmPassword = !showConfirmPassword"
-              [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'"
+              [attr.aria-label]="showConfirmPassword ? t('authHideConfirm') : t('authShowConfirm')"
               [attr.aria-pressed]="showConfirmPassword"
             >
               @if (!showConfirmPassword) {
@@ -307,13 +307,13 @@
 
           @if (f['confirmPassword'].hasError('required') && f['confirmPassword'].touched) {
             <small class="error-message">
-              Please confirm your password.
+              {{ t('regConfirmReq') }}
             </small>
           }
 
           @if (registerForm.hasError('passwordMismatch') && f['confirmPassword'].touched) {
             <small class="error-message">
-              Passwords do not match.
+              {{ t('regMismatch') }}
             </small>
           }
         </div>
@@ -322,23 +322,23 @@
 
       <!-- Password Requirements -->
       <small class="password-hint">
-        Password must contain:
+        {{ t('regMust') }}
         <br />
-        • At least 8 characters
+        {{ t('regRule1') }}
         <br />
-        • At least one uppercase letter (A-Z)
+        {{ t('regRule2') }}
         <br />
-        • At least one special character (e.g. @, #, $, !)
+        {{ t('regRule3') }}
       </small>
 
       <!-- Submit -->
       <button type="submit" class="submit-btn">
-        Create Account
+        {{ t('authCreateAccount') }}
       </button>
 
       @if (submitted && registerForm.invalid) {
         <p class="form-error" role="alert">
-          Please check the highlighted fields and correct the errors.
+          {{ t('regFormError') }}
         </p>
       }
 
@@ -346,13 +346,13 @@
 
     <!-- Login Link -->
     <p class="switch-text">
-      Already have an account?
-      <a routerLink="/login">Sign In</a>
+      {{ t('regHaveAccount') }}
+      <a routerLink="/login">{{ t('authSignIn') }}</a>
     </p>
 
     <!-- Footer -->
     <div class="footer-text">
-      © 2026 Healthy Life. All rights reserved.
+      {{ t('authFooter') }}
     </div>
 
   </div>

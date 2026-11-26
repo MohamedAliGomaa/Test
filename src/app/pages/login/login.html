@@ -5,20 +5,20 @@
     <div class="brand">
       <div class="brand-icon">✚</div>
       <h1>Healthy<span>Life</span></h1>
-      <p>Your journey to a healthier life starts here.</p>
+      <p>{{ t('authTagline') }}</p>
     </div>
 
     <!-- Login Heading -->
     <div class="auth-heading">
-      <h2>Welcome Back!</h2>
-      <p>Sign in to continue your healthy journey.</p>
+      <h2>{{ t('authWelcomeBack') }}</h2>
+      <p>{{ t('authSignInSub') }}</p>
     </div>
 
     <!-- Login Form -->
     <form class="auth-form">
       <!-- Email -->
       <div class="form-group">
-        <label for="email">Email Address</label>
+        <label for="email">{{ t('authEmailAddress') }}</label>
 
         <input
           type="email"
@@ -33,8 +33,8 @@
       <!-- Password -->
       <div class="form-group">
         <div class="label-row">
-          <label for="password">Password</label>
-          <a routerLink="/forgot-password">Forgot password?</a>
+          <label for="password">{{ t('authPassword') }}</label>
+          <a routerLink="/forgot-password">{{ t('authForgotQ') }}</a>
         </div>
 
         <div class="password-wrapper">
@@ -42,7 +42,7 @@
             [type]="showPassword ? 'text' : 'password'"
             id="password"
             name="password"
-            placeholder="Enter your password"
+            [placeholder]="t('phEnterPw')"
             autocomplete="current-password"
             required
           />
@@ -51,7 +51,7 @@
             type="button"
             class="toggle-password"
             (click)="showPassword = !showPassword"
-            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-label]="showPassword ? t('authHidePw') : t('authShowPw')"
             [attr.aria-pressed]="showPassword"
           >
             <svg
@@ -97,19 +97,19 @@
       <div class="form-options">
         <label class="remember">
           <input type="checkbox" name="rememberMe" />
-          <span>Remember me</span>
+          <span>{{ t('authRemember') }}</span>
         </label>
       </div>
 
       <!-- Sign In Button -->
       <button type="submit" class="submit-btn">
-        Sign In
+        {{ t('authSignIn') }}
       </button>
     </form>
 
     <!-- Divider -->
     <div class="divider">
-      <span>OR</span>
+      <span>{{ t('authOr') }}</span>
     </div>
 
     <!-- Google Sign In -->
@@ -138,18 +138,18 @@
         />
       </svg>
 
-      <span>Continue with Google</span>
+      <span>{{ t('authGoogle') }}</span>
     </button>
 
     <!-- Register Link -->
     <p class="switch-text">
-      Don't have an account?
-      <a routerLink="/register">Create Account</a>
+      {{ t('authNoAccount') }}
+      <a routerLink="/register">{{ t('authCreateAccount') }}</a>
     </p>
 
     <!-- Footer -->
     <div class="footer-text">
-      © 2026 Healthy Life. All rights reserved.
+      {{ t('authFooter') }}
     </div>
 
   </div>

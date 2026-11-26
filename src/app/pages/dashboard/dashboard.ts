@@ -1,0 +1,683 @@
+
+import { Component, inject, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslationService } from '../../services/translation.service';
+
+interface Nutrients {
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number | null;
+  sugar: number | null;
+}
+
+interface StoredNutritionFood {
+  id: string;
+  foodId: string;
+  name: string;
+  brand: string;
+  image: string | null;
+  quantity: number;
+  meal: 'Breakfast' | 'Lunch' | 'Dinner' | 'Snack';
+  nutrients: Nutrients;
+  loggedAt: string;
+}
+
+interface DashboardMeal {
+  id: string;
+  name: string;
+  meal: string;
+  calories: number;
+  loggedAt: string;
+}
+
+interface WaterEntry {
+  id: number;
+  amountMl: number;
+  createdAt: string;
+}
+
+interface SleepRecord {
+  id: number;
+  sleepTime: string;
+  wakeTime: string;
+  duration: number;
+  date: string;
+  quality: string;
+}
+
+interface CardioActivity {
+  id: number;
+  exerciseName: string;
+  duration: number;
+  distance: number | null;
+  calories: number | null;
+  date: string;
+}
+
+interface UserGoals {
+  waterGoal?: number;
+  sleepGoal?: number;
+}
+
+interface WeeklyDay {
+  date: string;
+  dayLabel: string;
+  calories: number;
+  waterMl: number;
+  sleepHours: number | null;
+  cardioMinutes: number;
+}
+
+@Component({
+  selector: 'app-dashboard',
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css',
+})
+export class Dashboard implements OnInit {
+
+  readonly translation = inject(TranslationService);
+
+  t(key: string): string {
+    return this.translation.translate(key);
+  }
+  readonly Math = Math;
+
+  // =====================================
+  // Today's Nutrition
+  // =====================================
+
+  todayCalories = 0;
+  todayProtein = 0;
+  todayCarbs = 0;
+  todayFat = 0;
+
+  todayMeals: DashboardMeal[] = [];
+
+  // =====================================
+  // Today's Water
+  // =====================================
+
+  todayWaterMl = 0;
+  waterGoalMl = 2500;
+
+  // =====================================
+  // Today's Sleep
+  // =====================================
+
+  todaySleepHours: number | null = null;
+  sleepGoalHours = 8;
+
+  // =====================================
+  // Today's Cardio
+  // =====================================
+
+  todayCardioMinutes = 0;
+
+  // =====================================
+  // Weekly Overview
+  // =====================================
+
+  weeklyData: WeeklyDay[] = [];
+
+  weeklyCaloriesMax = 0;
+  weeklyWaterMax = 0;
+  weeklySleepMax = 0;
+
+  // =====================================
+  // Macronutrients Chart
+  // =====================================
+
+  proteinPercentage = 0;
+  carbsPercentage = 0;
+  fatPercentage = 0;
+
+  // =====================================
+  // Initialization
+  // =====================================
+
+  ngOnInit(): void {
+    this.loadDashboardData();
+  }
+
+  private loadDashboardData(): void {
+    this.loadNutritionData();
+    this.loadWaterData();
+    this.loadSleepData();
+    this.loadCardioData();
+    this.loadWeeklyData();
+  }
+
+  // =====================================
+  // Date Helpers
+  // =====================================
+
+  private getDateKey(date: Date = new Date()): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  private getTodayKey(): string {
+    return this.getDateKey();
+  }
+
+  private isToday(dateValue: string): boolean {
+    return this.isDateOnKey(dateValue, this.getTodayKey());
+  }
+
+  private isDateOnKey(value: string, dateKey: string): boolean {
+    if (!value) {
+      return false;
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return value === dateKey;
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return false;
+    }
+
+    return this.getDateKey(date) === dateKey;
+  }
+
+  // =====================================
+  // LocalStorage Helper
+  // =====================================
+
+  private readStorage<T>(key: string): T | null {
+    try {
+      const saved = localStorage.getItem(key);
+
+      if (!saved) {
+        return null;
+      }
+
+      return JSON.parse(saved) as T;
+    } catch {
+      return null;
+    }
+  }
+
+  // =====================================
+  // Nutrition Data
+  // =====================================
+
+  private loadNutritionData(): void {
+    const savedFoods = this.readStorage<StoredNutritionFood[]>(
+      'healthy-life-nutrition-log-v1'
+    );
+
+    if (!Array.isArray(savedFoods)) {
+      this.resetNutritionData();
+      return;
+    }
+
+    const todayFoods = savedFoods.filter(food =>
+      food &&
+      typeof food.id === 'string' &&
+      typeof food.name === 'string' &&
+      typeof food.loggedAt === 'string' &&
+      this.isToday(food.loggedAt) &&
+      food.nutrients
+    );
+
+    this.todayMeals = todayFoods
+      .filter(food =>
+        Number.isFinite(Number(food.nutrients.calories))
+      )
+      .map(food => ({
+        id: food.id,
+        name: food.name,
+        meal: food.meal,
+        calories: Number(food.nutrients.calories),
+        loggedAt: food.loggedAt,
+      }));
+
+    this.todayCalories = this.todayMeals.reduce(
+      (total, meal) => total + meal.calories,
+      0
+    );
+
+    this.todayProtein = this.sumNutrient(todayFoods, 'protein');
+    this.todayCarbs = this.sumNutrient(todayFoods, 'carbs');
+    this.todayFat = this.sumNutrient(todayFoods, 'fat');
+
+    this.updateMacroPercentages();
+  }
+
+  private sumNutrient(
+    foods: StoredNutritionFood[],
+    nutrient: 'protein' | 'carbs' | 'fat'
+  ): number {
+    return foods.reduce((total, food) => {
+      const value = Number(food.nutrients?.[nutrient]);
+
+      return total + (
+        Number.isFinite(value) && value > 0 ? value : 0
+      );
+    }, 0);
+  }
+
+  private resetNutritionData(): void {
+    this.todayMeals = [];
+
+    this.todayCalories = 0;
+    this.todayProtein = 0;
+    this.todayCarbs = 0;
+    this.todayFat = 0;
+
+    this.updateMacroPercentages();
+  }
+
+  // =====================================
+  // Water Data
+  // =====================================
+
+  private loadWaterData(): void {
+    const todayKey = this.getTodayKey();
+
+    const savedEntries = this.readStorage<WaterEntry[]>(
+      `healthyLifeWaterEntries_${todayKey}`
+    );
+
+    this.todayWaterMl = this.calculateWaterTotal(savedEntries);
+
+    const goals = this.readStorage<UserGoals>(
+      'healthyLifeGoals'
+    );
+
+    const profile = this.readStorage<UserGoals>(
+      'healthyLifeProfile'
+    );
+
+    const goalLiters = Number(
+      goals?.waterGoal ?? profile?.waterGoal ?? 2.5
+    );
+
+    this.waterGoalMl =
+      Number.isFinite(goalLiters) && goalLiters > 0
+        ? Math.round(goalLiters * 1000)
+        : 2500;
+  }
+
+  private calculateWaterTotal(
+    entries: WaterEntry[] | null
+  ): number {
+    if (!Array.isArray(entries)) {
+      return 0;
+    }
+
+    return entries.reduce((total, entry) => {
+      const amount = Number(entry?.amountMl);
+
+      return total + (
+        Number.isFinite(amount) && amount > 0
+          ? amount
+          : 0
+      );
+    }, 0);
+  }
+
+  // =====================================
+  // Sleep Data
+  // =====================================
+
+  private loadSleepData(): void {
+    const records = this.readStorage<SleepRecord[]>(
+      'healthy-life-sleep-records'
+    );
+
+    if (!Array.isArray(records)) {
+      this.todaySleepHours = null;
+    } else {
+      const todayRecord = records.find(
+        record => record?.date === this.getTodayKey()
+      );
+
+      const duration = todayRecord
+        ? Number(todayRecord.duration)
+        : null;
+
+      this.todaySleepHours =
+        duration !== null &&
+        Number.isFinite(duration) &&
+        duration >= 0
+          ? duration
+          : null;
+    }
+
+    const goals = this.readStorage<UserGoals>(
+      'healthyLifeGoals'
+    );
+
+    const profile = this.readStorage<UserGoals>(
+      'healthyLifeProfile'
+    );
+
+    const goal = Number(
+      goals?.sleepGoal ?? profile?.sleepGoal ?? 8
+    );
+
+    this.sleepGoalHours =
+      Number.isFinite(goal) && goal > 0
+        ? goal
+        : 8;
+  }
+
+  // =====================================
+  // Cardio Data
+  // =====================================
+
+  private loadCardioData(): void {
+    const activities = this.readStorage<CardioActivity[]>(
+      'healthyLifeCardioActivities'
+    );
+
+    if (!Array.isArray(activities)) {
+      this.todayCardioMinutes = 0;
+      return;
+    }
+
+    this.todayCardioMinutes = activities
+      .filter(activity =>
+        activity &&
+        activity.date === this.getTodayKey()
+      )
+      .reduce((total, activity) => {
+        const duration = Number(activity.duration);
+
+        return total + (
+          Number.isFinite(duration) && duration > 0
+            ? duration
+            : 0
+        );
+      }, 0);
+  }
+
+  // =====================================
+  // Weekly Data
+  // =====================================
+
+  private loadWeeklyData(): void {
+    const days: WeeklyDay[] = [];
+
+    const nutritionRecords = this.readStorage<StoredNutritionFood[]>(
+      'healthy-life-nutrition-log-v1'
+    );
+
+    const sleepRecords = this.readStorage<SleepRecord[]>(
+      'healthy-life-sleep-records'
+    );
+
+    const cardioActivities = this.readStorage<CardioActivity[]>(
+      'healthyLifeCardioActivities'
+    );
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() - i);
+
+      const dateKey = this.getDateKey(date);
+
+      // Water
+      const waterEntries = this.readStorage<WaterEntry[]>(
+        `healthyLifeWaterEntries_${dateKey}`
+      );
+
+      const waterMl = this.calculateWaterTotal(waterEntries);
+
+      // Calories
+      const dailyFoods = Array.isArray(nutritionRecords)
+        ? nutritionRecords.filter(food =>
+            food &&
+            typeof food.loggedAt === 'string' &&
+            this.isDateOnKey(food.loggedAt, dateKey) &&
+            food.nutrients
+          )
+        : [];
+
+      const calories = dailyFoods.reduce((total, food) => {
+        const value = Number(food.nutrients.calories);
+
+        return total + (
+          Number.isFinite(value) && value > 0
+            ? value
+            : 0
+        );
+      }, 0);
+
+      // Sleep
+      const sleepRecord = Array.isArray(sleepRecords)
+        ? sleepRecords.find(
+            record => record?.date === dateKey
+          )
+        : undefined;
+
+      const sleepDuration = sleepRecord
+        ? Number(sleepRecord.duration)
+        : null;
+
+      const sleepHours =
+        sleepDuration !== null &&
+        Number.isFinite(sleepDuration) &&
+        sleepDuration >= 0
+          ? sleepDuration
+          : null;
+
+      // Cardio
+      const cardioMinutes = Array.isArray(cardioActivities)
+        ? cardioActivities
+            .filter(activity =>
+              activity?.date === dateKey
+            )
+            .reduce((total, activity) => {
+              const duration = Number(activity.duration);
+
+              return total + (
+                Number.isFinite(duration) && duration > 0
+                  ? duration
+                  : 0
+              );
+            }, 0)
+        : 0;
+
+      days.push({
+        date: dateKey,
+        dayLabel: date.toLocaleDateString(this.translation.language() === 'ar' ? 'ar-EG' : undefined, {
+          weekday: 'short',
+        }),
+        calories,
+        waterMl,
+        sleepHours,
+        cardioMinutes,
+      });
+    }
+
+    this.weeklyData = days;
+
+    this.weeklyCaloriesMax = Math.max(
+      ...days.map(day => day.calories),
+      1
+    );
+
+    this.weeklyWaterMax = Math.max(
+      ...days.map(day => day.waterMl),
+      1
+    );
+
+    this.weeklySleepMax = Math.max(
+      ...days.map(day => day.sleepHours ?? 0),
+      1
+    );
+  }
+
+  // =====================================
+  // Progress Calculations
+  // =====================================
+
+  get waterProgress(): number {
+    if (this.waterGoalMl <= 0) {
+      return 0;
+    }
+
+    return Math.min(
+      Math.round(
+        (this.todayWaterMl / this.waterGoalMl) * 100
+      ),
+      100
+    );
+  }
+
+  get sleepProgress(): number {
+    if (
+      this.sleepGoalHours <= 0 ||
+      this.todaySleepHours === null
+    ) {
+      return 0;
+    }
+
+    return Math.min(
+      Math.round(
+        (this.todaySleepHours / this.sleepGoalHours) * 100
+      ),
+      100
+    );
+  }
+
+  // =====================================
+  // Weekly Totals
+  // =====================================
+
+  get weeklyWaterTotal(): number {
+    return this.weeklyData.reduce(
+      (total, day) => total + day.waterMl,
+      0
+    );
+  }
+
+  get weeklyCardioTotal(): number {
+    return this.weeklyData.reduce(
+      (total, day) => total + day.cardioMinutes,
+      0
+    );
+  }
+
+  get weeklySleepAverage(): number | null {
+    const recordedDays = this.weeklyData.filter(
+      day => day.sleepHours !== null
+    );
+
+    if (recordedDays.length === 0) {
+      return null;
+    }
+
+    const total = recordedDays.reduce(
+      (sum, day) => sum + (day.sleepHours ?? 0),
+      0
+    );
+
+    return total / recordedDays.length;
+  }
+
+  get weeklyCaloriesTotal(): number {
+    return this.weeklyData.reduce(
+      (total, day) => total + day.calories,
+      0
+    );
+  }
+
+  // =====================================
+  // Chart Helpers
+  // =====================================
+
+  getCaloriesBarHeight(calories: number): number {
+    if (this.weeklyCaloriesMax <= 0) {
+      return 0;
+    }
+
+    return Math.max(
+      (calories / this.weeklyCaloriesMax) * 100,
+      calories > 0 ? 3 : 0
+    );
+  }
+
+  getWaterBarHeight(waterMl: number): number {
+    if (this.weeklyWaterMax <= 0) {
+      return 0;
+    }
+
+    return Math.max(
+      (waterMl / this.weeklyWaterMax) * 100,
+      waterMl > 0 ? 3 : 0
+    );
+  }
+
+  getSleepBarHeight(hours: number | null): number {
+    if (hours === null || this.weeklySleepMax <= 0) {
+      return 0;
+    }
+
+    return Math.max(
+      (hours / this.weeklySleepMax) * 100,
+      hours > 0 ? 3 : 0
+    );
+  }
+
+  // =====================================
+  // Macronutrients Chart
+  // =====================================
+
+  updateMacroPercentages(): void {
+    const proteinCalories = this.todayProtein * 4;
+    const carbsCalories = this.todayCarbs * 4;
+    const fatCalories = this.todayFat * 9;
+
+    const total =
+      proteinCalories +
+      carbsCalories +
+      fatCalories;
+
+    if (total <= 0) {
+      this.proteinPercentage = 0;
+      this.carbsPercentage = 0;
+      this.fatPercentage = 0;
+      return;
+    }
+
+    this.proteinPercentage = Math.round(
+      (proteinCalories / total) * 100
+    );
+
+    this.carbsPercentage = Math.round(
+      (carbsCalories / total) * 100
+    );
+
+    this.fatPercentage =
+      100 -
+      this.proteinPercentage -
+      this.carbsPercentage;
+  }
+
+  get macroChartGradient(): string {
+    const proteinEnd = this.proteinPercentage;
+    const carbsEnd =
+      proteinEnd + this.carbsPercentage;
+
+    return `conic-gradient(
+      #198568 0% ${proteinEnd}%,
+      #e9a44a ${proteinEnd}% ${carbsEnd}%,
+      #669ac1 ${carbsEnd}% 100%
+    )`;
+  }
+}

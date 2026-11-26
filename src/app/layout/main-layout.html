@@ -1,0 +1,175 @@
+<div class="app-layout">
+
+  <!-- Mobile Menu Button -->
+  <button
+    type="button"
+    class="mobile-menu-button"
+    (click)="toggleSidebar()"
+    [attr.aria-expanded]="isSidebarOpen"
+    aria-controls="main-sidebar"
+    [attr.aria-label]="
+      isSidebarOpen
+        ? (translation.language() === 'ar' ? 'إغلاق القائمة' : 'Close navigation menu')
+        : (translation.language() === 'ar' ? 'فتح القائمة' : 'Open navigation menu')
+    "
+  >
+    <span class="menu-button-icon" aria-hidden="true">
+      {{ isSidebarOpen ? '×' : '☰' }}
+    </span>
+  </button>
+
+
+  <!-- Mobile Overlay -->
+  @if (isSidebarOpen) {
+    <button
+      type="button"
+      class="sidebar-overlay"
+      [attr.aria-label]="translation.language() === 'ar' ? 'إغلاق القائمة' : 'Close navigation menu'"
+      (click)="closeSidebar()"
+    ></button>
+  }
+
+
+  <!-- Sidebar -->
+  <aside
+    id="main-sidebar"
+    class="sidebar"
+    [class.open]="isSidebarOpen"
+  >
+
+    <!-- Brand -->
+    <div class="brand">
+
+      <span class="brand-icon" aria-hidden="true">
+        🌿
+      </span>
+
+      <span>Healthy Life</span>
+
+      <button
+        type="button"
+        class="sidebar-close-button"
+        (click)="closeSidebar()"
+        [attr.aria-label]="translation.language() === 'ar' ? 'إغلاق القائمة' : 'Close navigation menu'"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- Main Navigation -->
+    <nav
+      class="sidebar-nav"
+      [attr.aria-label]="translation.translate('mainNavigation')"
+    >
+
+      <!-- Dashboard -->
+      <a
+        class="nav-item"
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">▦</span>
+        <span>{{ translation.translate('dashboard') }}</span>
+      </a>
+
+
+      <!-- Nutrition -->
+      <a
+        class="nav-item"
+        routerLink="/nutrition"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">🥗</span>
+        <span>{{ translation.translate('nutrition') }}</span>
+      </a>
+
+
+      <!-- Water Tracker -->
+      <a
+        class="nav-item"
+        routerLink="/water-tracker"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">💧</span>
+        <span>{{ translation.translate('waterTracker') }}</span>
+      </a>
+
+
+      <!-- Workouts -->
+      <a
+        class="nav-item"
+        routerLink="/workouts"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">🏋️</span>
+        <span>{{ translation.translate('workouts') }}</span>
+      </a>
+
+
+      <!-- Sleep -->
+      <a
+        class="nav-item"
+        routerLink="/sleep"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">🌙</span>
+        <span>{{ translation.translate('sleep') }}</span>
+      </a>
+
+    </nav>
+
+
+    <!-- Bottom Navigation -->
+    <div class="sidebar-bottom">
+
+      <!-- Profile -->
+      <a
+        class="nav-item"
+        routerLink="/profile"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">👤</span>
+        <span>{{ translation.translate('profile') }}</span>
+      </a>
+
+
+      <!-- Settings -->
+      <a
+        class="nav-item"
+        routerLink="/settings"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span>{{ translation.translate('settings') }}</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- Main Page Content -->
+  <main class="main-content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>
