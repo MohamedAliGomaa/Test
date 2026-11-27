@@ -6,6 +6,17 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- healthy-life-theme-restore: apply the saved theme before the app starts -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('healthyLifeSettings') || '{}');
+        if (saved && saved.theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
