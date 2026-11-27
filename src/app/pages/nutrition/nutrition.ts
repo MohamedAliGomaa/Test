@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslationService } from '../../services/translation.service';
 
@@ -99,6 +99,8 @@ interface ReminderSettings {
   styleUrl: './nutrition.css',
 })
 export class Nutrition implements OnInit, OnDestroy {
+  private readonly cdr = inject(ChangeDetectorRef);
+
   constructor(public translation: TranslationService) {}
   readonly Math = Math;
   t(key: string): string { return this.translation.translate(key); }
@@ -212,12 +214,14 @@ export class Nutrition implements OnInit, OnDestroy {
     this.foods = [];
 
     if (query.length < 2) {
-      this.errorMessage = 'Please enter at least 2 characters to search.';
+      this.errorMessage = this.t('nutSearchMin');
       return;
     }
 
     const requestId = ++this.requestId;
     this.isLoading = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
 
     try {
       const params = new URLSearchParams({
@@ -231,7 +235,7 @@ export class Nutrition implements OnInit, OnDestroy {
 
       const response = await fetch(
         `https://world.openfoodfacts.org/cgi/search.pl?${params.toString()}`,
-        { headers: { Accept: 'application/json' } }
+        { headers: { Accept: 'application/json' }, signal: controller.signal }
       );
 
       if (!response.ok) throw new Error('Food search failed.');
@@ -246,16 +250,24 @@ export class Nutrition implements OnInit, OnDestroy {
         );
 
       if (this.foods.length === 0) {
-        this.errorMessage =
-          'No matching foods with complete nutrition data were found. Try another search term.';
+        this.errorMessage = this.t('nutSearchNone');
       }
-    } catch {
+    } catch (error) {
       if (requestId === this.requestId) {
-        this.errorMessage =
-          'Could not reach the food database. Check your internet connection and try again.';
+        const name = (error as { name?: string } | null)?.name;
+        this.errorMessage = this.t(
+          name === 'AbortError'
+            ? 'nutSearchTimeout'
+            : name === 'TypeError'
+              ? 'nutSearchOffline'
+              : 'nutSearchServer'
+        );
       }
     } finally {
+      clearTimeout(timer);
       if (requestId === this.requestId) this.isLoading = false;
+      // The app has no zone.js: tell Angular to redraw after the async search.
+      this.cdr.markForCheck();
     }
   }
 
@@ -343,11 +355,11 @@ export class Nutrition implements OnInit, OnDestroy {
 
   addFoodToLog(): void {
     if (!this.selectedFood) {
-      this.errorMessage = 'Choose a food from the search results first.';
+      this.errorMessage = this.t('nutPickFood');
       return;
     }
     if (!this.validQuantity) {
-      this.errorMessage = 'Enter an amount greater than 0 and no more than 10,000 grams.';
+      this.errorMessage = this.t('nutBadAmount');
       return;
     }
 
