@@ -70,7 +70,14 @@ export class CompleteProfile {
     });
   }
 
+  submitError = '';
+
+  goToRegister(): void {
+    this.router.navigate(['/register']);
+  }
+
   onSubmit(): void {
+    this.submitError = '';
     this.profileForm.markAllAsTouched();
 
     if (this.profileForm.invalid) {
@@ -82,10 +89,7 @@ export class CompleteProfile {
     );
 
     if (!registrationData) {
-      alert(
-        this.t('cpAlert1')
-      );
-      this.router.navigate(['/register']);
+      this.submitError = this.t('cpAlert1');
       return;
     }
 
@@ -94,20 +98,14 @@ export class CompleteProfile {
     try {
       registration = JSON.parse(registrationData);
     } catch {
-      alert(
-        this.t('cpAlert2')
-      );
-      this.router.navigate(['/register']);
+      this.submitError = this.t('cpAlert2');
       return;
     }
 
     const dateOfBirth = this.normalizeBirthDate(registration.dateOfBirth);
 
     if (!dateOfBirth) {
-      alert(
-        this.t('cpAlert3')
-      );
-      this.router.navigate(['/register']);
+      this.submitError = this.t('cpAlert3');
       return;
     }
 

@@ -297,6 +297,18 @@
   line-height: 1.5;
 }
 
+.link-button {
+  margin-inline-start: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .input-wrapper input.invalid,
 .form-group select.invalid {
   border-color: #ca3838;

@@ -307,6 +307,13 @@
       </div>
 
       <!-- Submit -->
+      @if (submitError) {
+        <small class="error-message" role="alert">
+          {{ submitError }}
+          <button type="button" class="link-button" (click)="goToRegister()">{{ t('authCreateAccount') }}</button>
+        </small>
+      }
+
       <button type="submit" class="submit-btn">
         {{ t('cpSave') }}
         <span>→</span>
