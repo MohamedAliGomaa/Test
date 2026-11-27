@@ -1,59 +1,38 @@
-# HealthyLife
+# Healthy Life (Frontend)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.26.
+Angular 21 frontend for the Healthy Life graduation project: workouts, nutrition, water, sleep, cardio, profile and settings, with English/Arabic (RTL) and light/dark themes.
 
-## Development server
+## Requirements
+- Node.js and npm (the project uses npm, see `packageManager` in `package.json`)
 
-To start a local development server, run:
-
+## Run
 ```bash
-ng serve
+npm install
+npm start          # dev server, http://localhost:4200
+npm run build      # production build into dist/
+npm test           # unit tests (Vitest, jsdom)
 ```
+To run the tests once without watch mode: `npx ng test --watch=false`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Pages (routes)
+- Auth, no sidebar: `/login`, `/register`, `/forgot-password`, `/complete-profile`
+- With sidebar: `/dashboard`, `/profile`, `/settings`, `/workouts`, `/nutrition`, `/water-tracker`, `/sleep`, `/cardio`
+- Workout splits: Bro Split, Push/Pull/Legs, Upper/Lower, Arnold Split, Anterior/Posterior
 
-## Code scaffolding
+The exact route paths are in `src/app/app.routes.ts`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Folder map
+- `src/app/pages/` one folder per page (component, template, styles, spec)
+- `src/app/layout/` shared layout with the sidebar
+- `src/app/services/translation.service.ts` English/Arabic texts, language and RTL
+- `src/index.html` page metadata and the small script that restores the saved theme before the app starts
+- `src/styles.css` global design tokens (`--hl-*` variables), light and dark
 
-```bash
-ng generate component component-name
-```
+## Current data status
+There is no backend connection yet. Data is kept in the browser (`localStorage`), so it is per browser, not per account:
+- `healthyLifeRegistration`, `healthyLifeProfile`, `healthyLifeGoals`: sign-up details, profile and goals
+- `healthyLifeSettings`: theme and language
+- `healthy-life-sleep-records`, `healthyLifeWaterEntries_<date>`: sleep and water logs
+- workout "Done" progress per split page
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Forgot-password runs in demo mode (`demoMode` in `forgot-password.ts`) until the real API is connected. Login has no sign-in logic yet.
