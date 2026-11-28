@@ -14,6 +14,123 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---------- Dark mode (auth page) ---------- */
+:host-context(html[data-theme='dark']) {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .auth-card {
+  background: var(--hl-surface);
+  border: 1px solid var(--hl-border-strong);
+}
+
+:host-context(html[data-theme='dark']) .brand h1 {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .brand h1 span {
+  color: var(--hl-primary-strong);
+}
+
+:host-context(html[data-theme='dark']) .brand p {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .auth-heading h2 {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .auth-heading p {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .form-group > label,
+:host-context(html[data-theme='dark']) .label-row label {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .label-row a {
+  color: var(--hl-primary-strong);
+}
+
+:host-context(html[data-theme='dark']) .label-row a:hover {
+  color: var(--hl-primary-strong);
+}
+
+:host-context(html[data-theme='dark']) .form-group input {
+  border: 1px solid var(--hl-border-strong);
+  background: var(--hl-surface);
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .form-group input::placeholder {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .form-group input:hover {
+  border-color: var(--hl-border-strong);
+}
+
+:host-context(html[data-theme='dark']) .form-group input:focus {
+  border-color: var(--hl-primary);
+  background: var(--hl-surface);
+}
+
+:host-context(html[data-theme='dark']) .toggle-password {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .toggle-password:hover {
+  background: var(--hl-surface-subtle);
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .remember {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .divider {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .google-btn {
+  border: 1px solid var(--hl-border-strong);
+  background: var(--hl-surface);
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .google-btn:hover {
+  background: var(--hl-surface-subtle);
+  border-color: var(--hl-border-strong);
+}
+
+:host-context(html[data-theme='dark']) .switch-text {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .switch-text a {
+  color: var(--hl-primary-strong);
+}
+
+:host-context(html[data-theme='dark']) .switch-text a:hover {
+  color: var(--hl-primary-strong);
+}
+
+:host-context(html[data-theme='dark']) .footer-text {
+  border-top: 1px solid var(--hl-border-strong);
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) input::placeholder,
+:host-context(html[data-theme='dark']) select {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .divider::before,
+:host-context(html[data-theme='dark']) .divider::after {
+  background: var(--hl-border);
+}
+
 * {
   box-sizing: border-box;
 }

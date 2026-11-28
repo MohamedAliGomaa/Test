@@ -1205,6 +1205,15 @@ grid-template-columns: 1fr;
 
 :host-context(html[data-theme='dark']) .stat-icon { background: #272a33; }
 
+/* dark icon tiles: the nth-child colours above are more specific than the rule before */
+:host-context(html[data-theme='dark']) .summary-card:nth-child(2) .summary-icon,
+:host-context(html[data-theme='dark']) .summary-card:nth-child(3) .summary-icon,
+:host-context(html[data-theme='dark']) .activity-stat-card:nth-child(2) .stat-icon,
+:host-context(html[data-theme='dark']) .activity-stat-card:nth-child(3) .stat-icon,
+:host-context(html[data-theme='dark']) .activity-stat-card:nth-child(4) .stat-icon {
+  background: #272a33;
+}
+
 :host-context(html[data-theme='dark']) .demo-notice {
   border-color: #344453;
   background: #1f2932;

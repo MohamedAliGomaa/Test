@@ -317,6 +317,23 @@
   outline-offset: 3px;
 }
 
+/* side padding (phone/tablet): the page has no .main-content wrapper */
+@media (max-width: 850px) {
+  .workouts-header,
+  .workout-programs {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .workouts-header,
+  .workout-programs {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .workouts-container *,
   .workouts-container *::before,

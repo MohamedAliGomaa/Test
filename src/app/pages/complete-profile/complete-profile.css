@@ -5,6 +5,101 @@
   color: #1d202e;
 }
 
+/* ---------- Dark mode (auth page) ---------- */
+:host-context(html[data-theme='dark']) {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .profile-card {
+  background: var(--hl-surface);
+  border: 1px solid var(--hl-border-strong);
+}
+
+:host-context(html[data-theme='dark']) .brand h1 {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .brand h1 span {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .step-badge {
+  color: var(--hl-text-secondary);
+  background: var(--hl-surface-subtle);
+}
+
+:host-context(html[data-theme='dark']) .profile-heading h2 {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .profile-heading p {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .form-group > label {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .input-wrapper input,
+:host-context(html[data-theme='dark']) .form-group select {
+  border: 1px solid var(--hl-border-strong);
+  background: var(--hl-surface-subtle);
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .input-wrapper input:focus,
+:host-context(html[data-theme='dark']) .form-group select:focus {
+  border-color: var(--hl-primary);
+  background: var(--hl-surface);
+}
+
+:host-context(html[data-theme='dark']) .unit {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .option-content {
+  border: 1px solid var(--hl-border-strong);
+  background: var(--hl-surface-subtle);
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .option-icon {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .option-card input:checked + .option-content {
+  border-color: var(--hl-primary);
+  background: var(--hl-surface-subtle);
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .option-card input:checked + .option-content .option-icon {
+  color: var(--hl-text-secondary);
+}
+
+:host-context(html[data-theme='dark']) .privacy-note {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .error-message {
+  color: var(--hl-text-muted);
+}
+
+:host-context(html[data-theme='dark']) .input-wrapper input.invalid,
+:host-context(html[data-theme='dark']) .form-group select.invalid {
+  background: var(--hl-surface-subtle);
+}
+
+:host-context(html[data-theme='dark']) .input-wrapper input.invalid:focus,
+:host-context(html[data-theme='dark']) .form-group select.invalid:focus {
+  border-color: var(--hl-primary);
+}
+
+:host-context(html[data-theme='dark']) input::placeholder,
+:host-context(html[data-theme='dark']) select {
+  color: var(--hl-text-muted);
+}
+
 /* Main Container */
 .profile-container {
   position: relative;
